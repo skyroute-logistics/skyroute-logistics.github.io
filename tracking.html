@@ -33,6 +33,20 @@ window.smartsupp || (function(d) {
 smartsupp('chat:hide');
 </script>
 
+<!-- 30 LANGUAGE TRANSLATOR -->
+<script>
+window.gtranslateSettings = {
+ "default_language":"en",
+ "languages":[
+  "en","es","fr","de","pt","it","nl","ru","ar","zh-CN",
+  "ja","ko","hi","tr","pl","sv","no","da","fi","el",
+  "he","th","vi","id","ms","sw","uk","ro","cs","hu"
+ ],
+ "wrapper_selector":".gtranslate_wrapper"
+};
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+
 <style>
 :root{
  --navy:#07172f;
@@ -91,6 +105,7 @@ header:before{
  position:relative;
  z-index:2;
  border-bottom:1px solid #ffffff14;
+ gap:15px;
 }
 
 .brand{
@@ -106,12 +121,34 @@ header:before{
 .nav-right{
  display:flex;
  align-items:center;
- gap:27px;
+ gap:20px;
+ flex-wrap:wrap;
 }
 
 .nav-right a{
  font-size:13px;
  color:#d3dfef;
+}
+
+.gtranslate_wrapper{
+ display:flex;
+ align-items:center;
+}
+
+.gtranslate_wrapper select{
+ background:#102a4c;
+ color:white;
+ border:1px solid var(--gold);
+ border-radius:7px;
+ padding:9px 10px;
+ font-size:12px;
+ cursor:pointer;
+ max-width:155px;
+}
+
+.gtranslate_wrapper select option{
+ background:white;
+ color:#07172f;
 }
 
 .header-hero{
@@ -605,6 +642,8 @@ main{padding:35px 0 75px}
  font-size:11px;
  font-weight:800;
  border-radius:8px;
+ border:0;
+ cursor:pointer;
 }
 
 .state{
@@ -692,9 +731,7 @@ main{padding:35px 0 75px}
 }
 
 .chat-launcher.visible{display:flex}
-
 .chat-launcher:hover{background:#1053d3}
-
 .chat-launcher span{font-size:19px}
 
 /* RECEIPT MODAL */
@@ -914,10 +951,23 @@ footer p{
 }
 
 @media(max-width:600px){
- .nav{min-height:68px}
+ .nav{
+  min-height:68px;
+  flex-wrap:wrap;
+  padding:12px 0;
+ }
  .brand{font-size:17px}
- .nav-right{gap:12px}
+ .nav-right{
+  gap:12px;
+  width:100%;
+  justify-content:flex-start;
+ }
  .nav-right a{font-size:10px}
+ .gtranslate_wrapper select{
+  max-width:115px;
+  font-size:10px;
+  padding:7px 5px;
+ }
  .header-hero{padding:48px 0 85px}
  .header-hero h1{font-size:37px}
  .header-hero p{font-size:13px}
@@ -985,10 +1035,12 @@ footer p{
  <div class="container">
   <nav class="nav">
    <a href="index.html" class="brand">SKYROUTE<span> LOGISTICS</span></a>
+
    <div class="nav-right">
     <a href="index.html">Home</a>
     <a href="index.html#services">Services</a>
     <a href="index.html#contact">Contact</a>
+    <div class="gtranslate_wrapper"></div>
    </div>
   </nav>
 
@@ -1175,12 +1227,10 @@ footer p{
  </div>
 </main>
 
-<!-- FLOATING SUPPORT BUTTON -->
 <button id="chatLauncher" class="chat-launcher" onclick="openSupportChat()">
  <span>💬</span> MESSAGE SUPPORT
 </button>
 
-<!-- RECEIPT -->
 <div id="receiptOverlay" class="receipt-overlay">
  <div class="receipt-window">
 
@@ -1281,33 +1331,23 @@ function showOnly(id){
  ["loading","notFound","errorState","results"].forEach(x=>{
   $(x).classList.add("hidden");
  });
-
  if(id)$(id).classList.remove("hidden");
 }
 
 function formatDate(value){
  if(!value)return "Not available";
-
  const d=new Date(value);
-
  return isNaN(d)?"Not available":d.toLocaleString(undefined,{
-  year:"numeric",
-  month:"short",
-  day:"numeric",
-  hour:"2-digit",
-  minute:"2-digit"
+  year:"numeric",month:"short",day:"numeric",
+  hour:"2-digit",minute:"2-digit"
  });
 }
 
 function formatDateOnly(value){
  if(!value)return "To be confirmed";
-
  const d=new Date(value);
-
  return isNaN(d)?"To be confirmed":d.toLocaleDateString(undefined,{
-  year:"numeric",
-  month:"long",
-  day:"numeric"
+  year:"numeric",month:"long",day:"numeric"
  });
 }
 
@@ -1343,7 +1383,6 @@ function detail(label,value){
 
 function contact(label,value){
  if(!value)return "";
-
  return `<p><span>${esc(label)}:</span> ${esc(value)}</p>`;
 }
 
@@ -1380,7 +1419,6 @@ function renderProgress(status){
 
  $("progress").innerHTML=stages.map((stage,i)=>{
   let state="";
-
   if(!p.problem){
    if(i<p.index)state="done";
    else if(i===p.index)state="current";
@@ -1623,9 +1661,7 @@ async function trackShipment(number){
   currentExtra=extra;
 
   renderShipment(shipment,extra);
-
   showOnly("results");
-
   showChatButton();
 
   window.scrollTo({
