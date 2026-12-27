@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Shipment | SkyRoute Logistics</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b45}
+header{background:#102b4e;padding:23px 7%;display:flex;justify-content:space-between;align-items:center;color:white}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#35bfd0}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102b4e,#087f9e);padding:65px 6%;text-align:center;color:white}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{color:#d9e8f2}
+.search{max-width:650px;background:white;margin:30px auto 0;padding:12px;border-radius:10px;display:flex;gap:10px}
+.search input{flex:1;min-width:0;border:0;padding:15px;font-size:15px;outline:none}
+.search button{background:#087f9e;color:white;border:0;padding:15px 25px;border-radius:7px;font-weight:bold}
+.container{max-width:950px;margin:40px auto;padding:0 18px}
+.result{background:white;padding:30px;border-radius:14px;box-shadow:0 5px 25px #102b4e10}
+.topline{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #e8edf3;padding-bottom:22px}
+.label{font-size:12px;color:#8291a3;text-transform:uppercase;letter-spacing:1px}
+.status{color:#087f9e;font-weight:bold;background:#e5f7fa;padding:10px 15px;border-radius:25px;font-size:13px}
+h2{margin:10px 0}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:30px 0;border-bottom:1px solid #e8edf3}
+.route strong{display:block;font-size:20px;margin-top:8px}
+.progress{padding:30px 0}
+.step{display:flex;gap:18px;margin:25px 0}
+.dot{width:15px;height:15px;border-radius:50%;background:#087f9e;margin-top:4px;flex-shrink:0}
+.line{border-left:2px solid #dce6ed;margin-left:6px;height:35px}
+.step p{margin:5px 0;color:#718096;font-size:14px}
+.help{text-align:center;padding:30px;color:#718096;font-size:13px}
+footer{background:#102b4e;color:white;text-align:center;padding:25px;font-size:13px}
+@media(max-width:600px){
+header{padding:20px 5%}
+nav a{margin-left:10px;font-size:12px}
+.hero{padding:55px 5%}
+.hero h1{font-size:30px}
+.search{flex-direction:column}
+.search button{width:100%}
+.route{grid-template-columns:1fr}
+.result{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SKYROUTE<span> LOGISTICS</span></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="tracking.html">Tracking</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Track Your Shipment</h1>
+<p>Stay informed. Follow your shipment every step of the way.</p>
+
+<form class="search" id="trackingForm">
+<input id="trackingNumber" placeholder="Enter your tracking number" required>
+<button type="submit">TRACK SHIPMENT</button>
+</form>
+</section>
+
+<div class="container">
+<div class="result" id="result">
+<div style="text-align:center;padding:35px 10px">
+<h2>Welcome to SkyRoute Tracking</h2>
+<p>Enter your tracking number above to look up a sample shipment.</p>
+</div>
+</div>
+</div>
+
+<div class="help">
+Need assistance with your shipment?<br>
+Contact SkyRoute customer support.
+</div>
+
+<footer>
+© 2026 SkyRoute Logistics. All Rights Reserved.
+</footer>
+
+<script>
+const records={
+"SKY-2026-001":{
+status:"In Transit (Demo)",
+origin:"Lagos, Nigeria",
+destination:"London, United Kingdom",
+date:"Sample delivery estimate",
+events:[
+["Shipment Registered","Shipment information received."],
+["Processing","Shipment preparation in progress."],
+["In Transit","Sample shipment is on its way."]
+]
+},
+"SKY-2026-002":{
+status:"Processing (Demo)",
+origin:"Abuja, Nigeria",
+destination:"Berlin, Germany",
+date:"Not available",
+events:[
+["Shipment Registered","Sample shipment information received."],
+["Processing","Sample shipment is being prepared."]
+]
+}
+};
+
+document.getElementById("trackingForm").addEventListener("submit",function(e){
+e.preventDefault();
+let code=document.getElementById("trackingNumber").value.trim().toUpperCase();
+let item=records[code];
+let box=document.getElementById("result");
+
+if(!item){
+box.innerHTML="<h2>Tracking number not found</h2><p>Please check your reference number or contact customer support.</p>";
+return;
+}
+
+let timeline=item.events.map((event,index)=>`
+<div class="step">
+<div>
+<div class="dot"></div>
+</div>
+<div>
+<strong>${event[0]}</strong>
+<p>${event[1]}</p>
+</div>
+</div>`).join("");
+
+box.innerHTML=`
+<div class="topline">
+<div>
+<div class="label">Tracking reference</div>
+<h2>${code}</h2>
+</div>
+<div class="status">${item.status}</div>
+</div>
+
+<div class="route">
+<div>
+<div class="label">Origin</div>
+<strong>${item.origin}</strong>
+</div>
+<div>
+<div class="label">Destination</div>
+<strong>${item.destination}</strong>
+</div>
+</div>
+
+<div style="padding-top:25px">
+<div class="label">Estimated delivery</div>
+<h2>${item.date}</h2>
+</div>
+
+<div class="progress">
+<h3>Shipment Progress</h3>
+${timeline}
+</div>
+
+<p style="font-size:12px;color:#8291a3">
+Demonstration record only. These sample updates are not live carrier scans or verified shipment information.
+</p>`;
+});
+</script>
+
+</body>
+</html>
