@@ -255,6 +255,7 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
          <option value="Shipment Registered">Shipment Registered</option>
          <option value="Processing">Processing</option>
          <option value="Picked Up">Picked Up</option>
+         <option value="Dispatched">Dispatched</option>
          <option value="In Transit">In Transit</option>
          <option value="Departed">Departed</option>
          <option value="Arrived at Facility">Arrived at Facility</option>
@@ -283,8 +284,23 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
          <option>Standard Delivery</option><option>Parcel Delivery</option>
         </select>
        </div>
-       <div class="field"><label>Shipment Cost</label><input id="shipment_cost" type="number" min="0" step="0.01"></div>
-       <div class="field"><label>Estimated Delivery Date</label><input id="estimated_delivery" type="date"></div>
+
+       <div class="field">
+        <label>Shipment Cost</label>
+        <input id="shipment_cost" type="number" min="0" step="0.01">
+       </div>
+
+       <div class="field">
+        <label>Currency *</label>
+        <select id="currency" required>
+         <option value="USD">USD — US Dollar ($)</option>
+        </select>
+       </div>
+
+       <div class="field">
+        <label>Estimated Delivery Date</label>
+        <input id="estimated_delivery" type="date">
+       </div>
       </div>
      </div>
 
@@ -360,6 +376,62 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
+/* INTERNATIONAL CURRENCY LIST */
+const currencyCodes = `
+AED AFN ALL AMD ANG AOA ARS AUD AWG AZN
+BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD
+CAD CDF CHF CLP CNY COP CRC CUP CVE CZK
+DJF DKK DOP DZD
+EGP ERN ETB EUR
+FJD FKP
+GBP GEL GHS GIP GMD GNF GTQ GYD
+HKD HNL HTG HUF
+IDR ILS INR IQD IRR ISK
+JMD JOD JPY
+KES KGS KHR KMF KPW KRW KWD KYD KZT
+LAK LBP LKR LRD LSL LYD
+MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN
+NAD NGN NIO NOK NPR NZD
+OMR
+PAB PEN PGK PHP PKR PLN PYG
+QAR
+RON RSD RUB RWF
+SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SVC SYP SZL
+THB TJS TMT TND TOP TRY TTD TWD TZS
+UAH UGX USD UYU UZS
+VES VND VUV
+WST
+XAF XAG XAU XBA XBB XBC XBD XCD XCG XDR XOF XPD XPF XPT
+YER
+ZAR ZMW ZWG ZWL
+`.trim().split(/\s+/);
+
+function populateCurrencies(){
+ const select=$("currency");
+ if(!select)return;
+
+ const displayNames=new Intl.DisplayNames(["en"],{type:"currency"});
+ const options=currencyCodes.map(code=>{
+  let name;
+  try{name=displayNames.of(code)||code;}
+  catch(e){name=code;}
+
+  let symbol=code;
+  try{
+   symbol=new Intl.NumberFormat("en",{style:"currency",currency:code})
+    .formatToParts(1).find(p=>p.type==="currency")?.value||code;
+  }catch(e){}
+
+  return {code,name,symbol};
+ }).sort((a,b)=>a.name.localeCompare(b.name));
+
+ select.innerHTML=options.map(c=>
+  `<option value="${c.code}">${c.code} — ${esc(c.name)} (${esc(c.symbol)})</option>`
+ ).join("");
+
+ select.value="USD";
+}
+
 function toast(message){
  const box=$("toast");
  box.textContent=message;
@@ -383,7 +455,7 @@ function badge(status){
  let cls="";
  if(s.includes("deliver"))cls="delivered";
  else if(s.includes("cancel"))cls="cancelled";
- else if(s.includes("transit")||s.includes("depart"))cls="transit";
+ else if(s.includes("transit")||s.includes("depart")||s.includes("dispatch"))cls="transit";
  return `<span class="badge ${cls}">${esc(status||"Unknown")}</span>`;
 }
 
@@ -491,13 +563,15 @@ const fieldIds=[
  "origin","destination","current_location","shipment_description",
  "status","estimated_delivery","departure_at","estimated_arrival_at",
  "actual_departure_at","actual_arrival_at","package_weight",
- "package_dimensions","package_count","shipping_method","shipment_cost"
+ "package_dimensions","package_count","shipping_method","shipment_cost",
+ "currency"
 ];
 
 function resetForm(){
  $("shipmentForm").reset();
  $("shipmentId").value="";
  $("package_count").value=1;
+ $("currency").value="USD";
  $("formHeading").textContent="Create New Shipment";
  $("saveShipment").textContent="Save Shipment";
  $("formMessage").textContent="";
@@ -670,6 +744,8 @@ $("closeConversation").onclick=async()=>{
 
 $("refreshSupport").onclick=loadSupport;
 
+/* Load currency options before the dashboard opens */
+populateCurrencies();
 checkAdmin();
 </script>
 </body>
