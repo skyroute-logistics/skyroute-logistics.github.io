@@ -103,7 +103,55 @@ footer{text-align:center;color:#7a8799;font-size:13px;padding:25px}
 <small>Destination</small>
 <strong id="outDestination"></strong>
 </div>
+<div class="detail">
+<small>Sender Name</small>
+<strong id="outSenderName"></strong>
+</div>
 
+<div class="detail">
+<small>Sender Email</small>
+<strong id="outSenderEmail"></strong>
+</div>
+
+<div class="detail">
+<small>Sender Phone</small>
+<strong id="outSenderPhone"></strong>
+</div>
+
+<div class="detail">
+<small>Sender Address</small>
+<strong id="outSenderAddress"></strong>
+</div>
+
+<div class="detail">
+<small>Receiver Name</small>
+<strong id="outReceiverName"></strong>
+</div>
+
+<div class="detail">
+<small>Receiver Email</small>
+<strong id="outReceiverEmail"></strong>
+</div>
+
+<div class="detail">
+<small>Receiver Phone</small>
+<strong id="outReceiverPhone"></strong>
+</div>
+
+<div class="detail">
+<small>Receiver Address</small>
+<strong id="outReceiverAddress"></strong>
+</div>
+
+<div class="detail">
+<small>Shipment Description</small>
+<strong id="outDescription"></strong>
+</div>
+
+<div class="detail">
+<small>Estimated Delivery</small>
+<strong id="outEstimated"></strong>
+</div>
 <div class="detail" style="grid-column:1/-1">
 <small>Current Location</small>
 <strong id="outLocation"></strong>
@@ -192,7 +240,18 @@ $("outStatus").textContent = status;
 $("outOrigin").textContent = shipment.origin || "Not available";
 $("outDestination").textContent = shipment.destination || "Not available";
 $("outLocation").textContent = shipment.current_location || "Not available";
+$("outSenderName").textContent = shipment.sender_name || "Not available";
+$("outSenderEmail").textContent = shipment.sender_email || "Not available";
+$("outSenderPhone").textContent = shipment.sender_phone || "Not available";
+$("outSenderAddress").textContent = shipment.sender_address || "Not available";
 
+$("outReceiverName").textContent = shipment.receiver_name || "Not available";
+$("outReceiverEmail").textContent = shipment.receiver_email || "Not available";
+$("outReceiverPhone").textContent = shipment.receiver_phone || "Not available";
+$("outReceiverAddress").textContent = shipment.receiver_address || "Not available";
+
+$("outDescription").textContent = shipment.shipment_description || "Not available";
+$("outEstimated").textContent = shipment.estimated_delivery || "Not available";
 $("statusBadge").textContent = status;
 $("progressFill").style.width = progressFor(status) + "%";
 
