@@ -8,16 +8,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --navy:#071b35;
-  --blue:#1769ff;
-  --light:#f3f6fb;
-  --white:#fff;
-  --text:#182943;
-  --muted:#718096;
-  --border:#e3eaf3;
-  --green:#0b9b69;
-  --red:#dc3545;
+:root{
+ --navy:#071b35;
+ --blue:#1769ff;
+ --light:#f3f6fb;
+ --white:#fff;
+ --text:#182943;
+ --muted:#718096;
+ --border:#e3eaf3;
+ --green:#0b9b69;
+ --red:#dc3545;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text)}
@@ -36,17 +36,21 @@ button{cursor:pointer}
 .logo{font-size:25px;font-weight:800;color:var(--navy);margin-bottom:8px}
 .logo span{color:var(--blue)}
 .login-box p{color:var(--muted);line-height:1.5}
+
 input,select,textarea{
- width:100%;padding:12px;border:1px solid var(--border);
- border-radius:8px;background:white;color:var(--text);outline:none
+ width:100%;padding:13px;border:1px solid var(--border);
+ border-radius:9px;background:white;color:var(--text);outline:none
 }
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);box-shadow:0 0 0 3px #1769ff12
+}
 label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
 .btn{
  border:0;border-radius:8px;padding:12px 17px;
  background:var(--blue);color:white;font-weight:700
 }
 .btn:hover{opacity:.9}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.secondary{background:#eaf1ff;color:var(--blue)}
 .btn.danger{background:#fff0f0;color:var(--red)}
 .btn.dark{background:var(--navy)}
@@ -76,13 +80,15 @@ label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
 .main{padding:28px;width:100%;max-width:1500px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.page-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:22px;flex-wrap:wrap
+}
 h1{font-size:25px;margin:0 0 7px}
-.subtitle{color:var(--muted);font-size:14px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
 .stat{
- background:white;border:1px solid var(--border);border-radius:13px;
- padding:20px
+ background:white;border:1px solid var(--border);border-radius:13px;padding:20px
 }
 .stat small{color:var(--muted);font-weight:600}
 .stat strong{display:block;font-size:29px;margin-top:10px;color:var(--navy)}
@@ -90,17 +96,30 @@ h1{font-size:25px;margin:0 0 7px}
  background:white;border:1px solid var(--border);
  border-radius:13px;padding:22px;margin-bottom:20px
 }
-.card h2{font-size:17px;margin:0 0 18px}
+.card h2{font-size:17px;margin:0 0 7px}
+.card-intro{font-size:13px;color:var(--muted);margin:0 0 17px;line-height:1.5}
+.section-heading{
+ display:flex;align-items:center;gap:12px;margin-bottom:18px
+}
+.section-number{
+ width:34px;height:34px;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ background:#eaf1ff;color:var(--blue);font-weight:800;flex-shrink:0
+}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
 .field.full-width{grid-column:1/-1}
 textarea{min-height:85px;resize:vertical}
+.field-note{font-size:11px;color:var(--muted);margin-top:5px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
 td{font-weight:500}
-.badge{display:inline-block;padding:6px 9px;border-radius:20px;background:#eaf1ff;color:var(--blue);font-size:11px;font-weight:700}
+.badge{
+ display:inline-block;padding:6px 9px;border-radius:20px;
+ background:#eaf1ff;color:var(--blue);font-size:11px;font-weight:700
+}
 .badge.delivered{background:#e5f8ef;color:#078451}
 .badge.cancelled{background:#fff0f0;color:#c83242}
 .badge.transit{background:#fff5df;color:#a36a00}
@@ -112,14 +131,23 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 .update-item{padding:13px;border:1px solid var(--border);border-radius:9px;margin:10px 0}
 .update-item strong{display:block;margin-bottom:5px}
 .small{font-size:12px}
+
+.form-notice{
+ padding:14px 16px;background:#edf4ff;border:1px solid #d9e7ff;
+ border-radius:10px;margin-bottom:20px;font-size:13px;line-height:1.6;color:#24436d
+}
+.form-actions-card{border:2px solid #dce8ff}
 #toast{
  position:fixed;bottom:20px;right:20px;background:var(--navy);
  color:white;padding:14px 18px;border-radius:9px;display:none;z-index:20;
- box-shadow:0 5px 25px #0003
+ box-shadow:0 5px 25px #0003;max-width:90%
 }
+
 @media(max-width:850px){
  .layout{display:block}
- .sidebar{width:100%;display:flex;overflow-x:auto;padding:10px;gap:5px;border-right:0}
+ .sidebar{
+  width:100%;display:flex;overflow-x:auto;padding:10px;gap:5px;border-right:0
+ }
  .nav-title{display:none}
  .nav-item{white-space:nowrap;margin:0;padding:11px}
  .main{padding:17px}
@@ -128,6 +156,7 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 @media(max-width:550px){
  .topbar{padding:0 14px}
  .topbar .logo{font-size:19px}
+ .top-actions{gap:6px}
  .grid{grid-template-columns:1fr}
  .field.full-width{grid-column:auto}
  .card{padding:16px}
@@ -135,6 +164,8 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
  .stat{padding:14px}
  .stat strong{font-size:23px}
  .login-box{padding:25px}
+ .page-heading h1{font-size:22px}
+ .actions .btn{flex:1}
 }
 </style>
 </head>
@@ -157,208 +188,426 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 </section>
 
 <div id="app" class="app hidden">
- <header class="topbar">
-  <div class="logo">SKYROUTE<span> ADMIN</span></div>
-  <div class="top-actions">
-   <span id="adminEmail" class="small"></span>
-   <button class="btn secondary" id="logoutButton">Logout</button>
-  </div>
- </header>
 
- <div class="layout">
-  <aside class="sidebar">
-   <div class="nav-title">WORKSPACE</div>
-   <div class="nav-item active" data-page="overview">▦ Overview</div>
-   <div class="nav-item" data-page="shipments">▤ Shipments</div>
-   <div class="nav-item" data-page="create">＋ Create Shipment</div>
-   <div class="nav-item" data-page="support">✉ Customer Support</div>
-  </aside>
-
-  <main class="main">
-
-   <section class="page active" id="page-overview">
-    <div class="page-heading">
-     <div><h1>Dashboard Overview</h1><div class="subtitle">Welcome to your SkyRoute control center.</div></div>
-     <button class="btn" onclick="showPage('create')">＋ New Shipment</button>
-    </div>
-    <div class="stats">
-     <div class="stat"><small>Total Shipments</small><strong id="totalShipments">0</strong></div>
-     <div class="stat"><small>In Transit</small><strong id="transitShipments">0</strong></div>
-     <div class="stat"><small>Delivered</small><strong id="deliveredShipments">0</strong></div>
-     <div class="stat"><small>Support Requests</small><strong id="supportCount">0</strong></div>
-    </div>
-    <div class="card">
-     <h2>Recent Shipments</h2>
-     <div class="table-wrap">
-      <table><thead><tr><th>Tracking Number</th><th>Destination</th><th>Status</th><th>Created</th></tr></thead>
-      <tbody id="recentShipments"></tbody></table>
-     </div>
-    </div>
-   </section>
-
-   <section class="page" id="page-shipments">
-    <div class="page-heading">
-     <div><h1>Shipment Management</h1><div class="subtitle">View and manage all registered shipments.</div></div>
-     <button class="btn" onclick="showPage('create')">＋ Create Shipment</button>
-    </div>
-    <div class="card">
-     <div class="search-row">
-      <input id="shipmentSearch" placeholder="Search tracking number, sender or destination...">
-      <button class="btn secondary" id="refreshShipments">Refresh</button>
-     </div>
-     <div class="table-wrap">
-      <table>
-       <thead><tr><th>Tracking Number</th><th>Sender</th><th>Destination</th><th>Status</th><th>ETA</th><th>Action</th></tr></thead>
-       <tbody id="shipmentRows"></tbody>
-      </table>
-     </div>
-    </div>
-   </section>
-
-   <section class="page" id="page-create">
-    <div class="page-heading">
-     <div><h1 id="formHeading">Create New Shipment</h1><div class="subtitle">Enter the shipment information below.</div></div>
-     <button class="btn secondary" onclick="showPage('shipments')">Back to Shipments</button>
-    </div>
-
-    <form id="shipmentForm">
-     <input type="hidden" id="shipmentId">
-
-     <div class="card">
-      <h2>Sender Information</h2>
-      <div class="grid">
-       <div class="field"><label>Sender Full Name *</label><input id="sender_name" required></div>
-       <div class="field"><label>Sender Email</label><input id="sender_email" type="email"></div>
-       <div class="field"><label>Sender Phone</label><input id="sender_phone"></div>
-       <div class="field full-width"><label>Sender Address</label><textarea id="sender_address"></textarea></div>
-      </div>
-     </div>
-
-     <div class="card">
-      <h2>Receiver Information</h2>
-      <div class="grid">
-       <div class="field"><label>Receiver Full Name *</label><input id="receiver_name" required></div>
-       <div class="field"><label>Receiver Email</label><input id="receiver_email" type="email"></div>
-       <div class="field"><label>Receiver Phone</label><input id="receiver_phone"></div>
-       <div class="field full-width"><label>Receiver Address</label><textarea id="receiver_address"></textarea></div>
-      </div>
-     </div>
-
-     <div class="card">
-      <h2>Shipment Route & Status</h2>
-      <div class="grid">
-       <div class="field"><label>Origin *</label><input id="origin" required placeholder="City, Country"></div>
-       <div class="field"><label>Destination *</label><input id="destination" required placeholder="City, Country"></div>
-       <div class="field"><label>Current Location</label><input id="current_location"></div>
-       <div class="field"><label>Shipment Status *</label>
-        <select id="status" required>
-         <option value="Shipment Registered">Shipment Registered</option>
-         <option value="Processing">Processing</option>
-         <option value="Picked Up">Picked Up</option>
-         <option value="Dispatched">Dispatched</option>
-         <option value="In Transit">In Transit</option>
-         <option value="Departed">Departed</option>
-         <option value="Arrived at Facility">Arrived at Facility</option>
-         <option value="Out for Delivery">Out for Delivery</option>
-         <option value="Delivered">Delivered</option>
-         <option value="On Hold">On Hold</option>
-         <option value="Exception">Exception</option>
-         <option value="Cancelled">Cancelled</option>
-        </select>
-       </div>
-       <div class="field full-width"><label>Shipment Description</label><textarea id="shipment_description" placeholder="Describe the goods being shipped"></textarea></div>
-      </div>
-     </div>
-
-     <div class="card">
-      <h2>Package Information</h2>
-      <div class="grid">
-       <div class="field"><label>Package Weight</label><input id="package_weight" placeholder="e.g. 25 kg"></div>
-       <div class="field"><label>Package Dimensions</label><input id="package_dimensions" placeholder="e.g. 60 × 40 × 30 cm"></div>
-       <div class="field"><label>Number of Packages</label><input id="package_count" type="number" min="1" value="1"></div>
-       <div class="field"><label>Shipping Method</label>
-        <select id="shipping_method">
-         <option value="">Select method</option>
-         <option>Air Freight</option><option>Sea Freight</option>
-         <option>Road Transport</option><option>Express Delivery</option>
-         <option>Standard Delivery</option><option>Parcel Delivery</option>
-        </select>
-       </div>
-
-       <div class="field">
-        <label>Shipment Cost</label>
-        <input id="shipment_cost" type="number" min="0" step="0.01">
-       </div>
-
-       <div class="field">
-        <label>Currency *</label>
-        <select id="currency" required>
-         <option value="USD">USD — US Dollar ($)</option>
-        </select>
-       </div>
-
-       <div class="field">
-        <label>Estimated Delivery Date</label>
-        <input id="estimated_delivery" type="date">
-       </div>
-      </div>
-     </div>
-
-     <div class="card">
-      <h2>Departure & Arrival Schedule</h2>
-      <div class="grid">
-       <div class="field"><label>Scheduled Departure</label><input id="departure_at" type="datetime-local"></div>
-       <div class="field"><label>Estimated Arrival</label><input id="estimated_arrival_at" type="datetime-local"></div>
-       <div class="field"><label>Actual Departure</label><input id="actual_departure_at" type="datetime-local"></div>
-       <div class="field"><label>Actual Arrival</label><input id="actual_arrival_at" type="datetime-local"></div>
-      </div>
-     </div>
-
-     <div class="card">
-      <h2>Tracking Update</h2>
-      <p class="subtitle">This update will appear in the customer's tracking history.</p>
-      <div class="grid">
-       <div class="field"><label>Update Location</label><input id="update_location" placeholder="Current facility or city"></div>
-       <div class="field"><label>Update Date & Time</label><input id="event_time" type="datetime-local"></div>
-       <div class="field full-width"><label>Update Description</label><textarea id="update_description" placeholder="Explain the latest shipment activity"></textarea></div>
-      </div>
-      <div class="actions">
-       <button class="btn" id="saveShipment" type="submit">Save Shipment</button>
-       <button class="btn secondary" type="button" onclick="resetForm()">Clear Form</button>
-      </div>
-      <div id="formMessage" class="message"></div>
-     </div>
-    </form>
-   </section>
-
-   <section class="page" id="page-support">
-    <div class="page-heading">
-     <div><h1>Customer Support</h1><div class="subtitle">Manage customer conversations and replies.</div></div>
-     <button class="btn secondary" id="refreshSupport">Refresh Inbox</button>
-    </div>
-    <div class="card">
-     <div class="table-wrap">
-      <table><thead><tr><th>Customer</th><th>Email</th><th>Tracking Number</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
-       <tbody id="supportRows"></tbody>
-      </table>
-     </div>
-    </div>
-    <div class="card hidden" id="conversationCard">
-     <h2 id="conversationTitle">Conversation</h2>
-     <div id="messageList"></div>
-     <form id="replyForm">
-      <label>Reply to customer</label>
-      <textarea id="replyText" required placeholder="Write your response..."></textarea>
-      <div class="actions">
-       <button class="btn" type="submit">Send Reply</button>
-       <button class="btn secondary" type="button" id="closeConversation">Close Conversation</button>
-      </div>
-     </form>
-    </div>
-   </section>
-
-  </main>
+<header class="topbar">
+ <div class="logo">SKYROUTE<span> ADMIN</span></div>
+ <div class="top-actions">
+  <span id="adminEmail" class="small"></span>
+  <button class="btn secondary" id="logoutButton">Logout</button>
  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="nav-title">WORKSPACE</div>
+ <div class="nav-item active" data-page="overview">▦ Overview</div>
+ <div class="nav-item" data-page="shipments">▤ Shipments</div>
+ <div class="nav-item" data-page="create">＋ Create Shipment</div>
+ <div class="nav-item" data-page="support">✉ Customer Support</div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="page-overview">
+ <div class="page-heading">
+  <div>
+   <h1>Dashboard Overview</h1>
+   <div class="subtitle">Welcome to your SkyRoute control center.</div>
+  </div>
+  <button class="btn" onclick="resetForm();showPage('create')">＋ New Shipment</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><small>Total Shipments</small><strong id="totalShipments">0</strong></div>
+  <div class="stat"><small>In Transit</small><strong id="transitShipments">0</strong></div>
+  <div class="stat"><small>Delivered</small><strong id="deliveredShipments">0</strong></div>
+  <div class="stat"><small>Support Requests</small><strong id="supportCount">0</strong></div>
+ </div>
+
+ <div class="card">
+  <h2>Recent Shipments</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Tracking Number</th><th>Destination</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody id="recentShipments"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- SHIPMENTS -->
+
+<section class="page" id="page-shipments">
+ <div class="page-heading">
+  <div>
+   <h1>Shipment Management</h1>
+   <div class="subtitle">View and manage all registered shipments.</div>
+  </div>
+  <button class="btn" onclick="resetForm();showPage('create')">＋ Create Shipment</button>
+ </div>
+
+ <div class="card">
+  <div class="search-row">
+   <input id="shipmentSearch" placeholder="Search tracking number, sender or destination...">
+   <button class="btn secondary" id="refreshShipments">Refresh</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>Tracking Number</th><th>Sender</th><th>Destination</th><th>Status</th><th>ETA</th><th>Action</th></tr>
+    </thead>
+    <tbody id="shipmentRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- CREATE SHIPMENT -->
+
+<section class="page" id="page-create">
+
+ <div class="page-heading">
+  <div>
+   <h1 id="formHeading">Create New Shipment</h1>
+   <div class="subtitle">Complete the sections below to register a shipment.</div>
+  </div>
+  <button class="btn secondary" onclick="showPage('shipments')">Back to Shipments</button>
+ </div>
+
+ <div class="form-notice">
+  <strong>How to create a shipment:</strong><br>
+  Enter the sender and receiver details first, then add the route, package information, delivery schedule and tracking update. Fields marked * are required.
+ </div>
+
+ <form id="shipmentForm">
+  <input type="hidden" id="shipmentId">
+
+  <!-- SENDER -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">01</div>
+    <div>
+     <h2>Sender Information</h2>
+     <p class="card-intro">Enter the details of the person sending the package.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Sender Full Name *</label>
+     <input id="sender_name" required placeholder="Enter sender's full name">
+    </div>
+
+    <div class="field">
+     <label>Sender Contact Person</label>
+     <input id="sender_contact_person" placeholder="Person we should contact">
+    </div>
+
+    <div class="field">
+     <label>Sender Email Address</label>
+     <input id="sender_email" type="email" placeholder="example@email.com">
+    </div>
+
+    <div class="field">
+     <label>Sender Phone Number</label>
+     <input id="sender_phone" type="tel" placeholder="+1 234 567 890">
+    </div>
+
+    <div class="field full-width">
+     <label>Sender Full Address</label>
+     <textarea id="sender_address" placeholder="Street address, city, state, postal code and country"></textarea>
+    </div>
+   </div>
+  </div>
+
+  <!-- RECEIVER -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">02</div>
+    <div>
+     <h2>Receiver Information</h2>
+     <p class="card-intro">Enter the details of the person receiving the package.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Receiver Full Name *</label>
+     <input id="receiver_name" required placeholder="Enter receiver's full name">
+    </div>
+
+    <div class="field">
+     <label>Receiver Contact Person</label>
+     <input id="receiver_contact_person" placeholder="Person we should contact">
+    </div>
+
+    <div class="field">
+     <label>Receiver Email Address</label>
+     <input id="receiver_email" type="email" placeholder="example@email.com">
+    </div>
+
+    <div class="field">
+     <label>Receiver Phone Number</label>
+     <input id="receiver_phone" type="tel" placeholder="+1 234 567 890">
+    </div>
+
+    <div class="field full-width">
+     <label>Receiver Full Address</label>
+     <textarea id="receiver_address" placeholder="Street address, city, state, postal code and country"></textarea>
+    </div>
+   </div>
+  </div>
+
+  <!-- ROUTE -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">03</div>
+    <div>
+     <h2>Shipment Route & Status</h2>
+     <p class="card-intro">Where is the shipment coming from and where is it going?</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Origin / Departure Location *</label>
+     <input id="origin" required placeholder="City, Country">
+    </div>
+
+    <div class="field">
+     <label>Destination / Delivery Location *</label>
+     <input id="destination" required placeholder="City, Country">
+    </div>
+
+    <div class="field">
+     <label>Current Shipment Location</label>
+     <input id="current_location" placeholder="Where the package is currently located">
+    </div>
+
+    <div class="field">
+     <label>Current Shipment Status *</label>
+     <select id="status" required>
+      <option value="Shipment Registered">Shipment Registered</option>
+      <option value="Processing">Processing</option>
+      <option value="Picked Up">Picked Up</option>
+      <option value="Dispatched">Dispatched</option>
+      <option value="In Transit">In Transit</option>
+      <option value="Departed">Departed</option>
+      <option value="Arrived at Facility">Arrived at Facility</option>
+      <option value="Out for Delivery">Out for Delivery</option>
+      <option value="Delivered">Delivered</option>
+      <option value="On Hold">On Hold</option>
+      <option value="Exception">Exception</option>
+      <option value="Cancelled">Cancelled</option>
+     </select>
+    </div>
+
+    <div class="field full-width">
+     <label>What Is Being Shipped?</label>
+     <textarea id="shipment_description" placeholder="Describe the goods or items in the shipment"></textarea>
+    </div>
+   </div>
+  </div>
+
+  <!-- PACKAGE -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">04</div>
+    <div>
+     <h2>Package Information</h2>
+     <p class="card-intro">Provide the weight, dimensions and transportation method.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Package Weight</label>
+     <input id="package_weight" placeholder="Example: 25 kg">
+    </div>
+
+    <div class="field">
+     <label>Package Dimensions</label>
+     <input id="package_dimensions" placeholder="Example: 60 × 40 × 30 cm">
+    </div>
+
+    <div class="field">
+     <label>Number of Packages</label>
+     <input id="package_count" type="number" min="1" value="1">
+    </div>
+
+    <div class="field">
+     <label>Shipping / Transport Method</label>
+     <select id="shipping_method">
+      <option value="">Select transportation method</option>
+      <option>Air Freight</option>
+      <option>Sea Freight</option>
+      <option>Road Transport</option>
+      <option>Express Delivery</option>
+      <option>Standard Delivery</option>
+      <option>Parcel Delivery</option>
+     </select>
+    </div>
+   </div>
+  </div>
+
+  <!-- COST -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">05</div>
+    <div>
+     <h2>Shipping Cost & Delivery</h2>
+     <p class="card-intro">Enter the shipping amount and expected delivery date.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Shipping Cost</label>
+     <input id="shipment_cost" type="number" min="0" step="0.01" placeholder="Enter amount">
+    </div>
+
+    <div class="field">
+     <label>Currency *</label>
+     <select id="currency" required>
+      <option value="USD">USD — US Dollar</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Estimated Delivery Date</label>
+     <input id="estimated_delivery" type="date">
+    </div>
+   </div>
+  </div>
+
+  <!-- SCHEDULE -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">06</div>
+    <div>
+     <h2>Departure & Arrival Schedule</h2>
+     <p class="card-intro">Enter the shipment's planned and actual travel dates.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Scheduled Departure</label>
+     <input id="departure_at" type="datetime-local">
+    </div>
+
+    <div class="field">
+     <label>Estimated Arrival</label>
+     <input id="estimated_arrival_at" type="datetime-local">
+    </div>
+
+    <div class="field">
+     <label>Actual Departure</label>
+     <input id="actual_departure_at" type="datetime-local">
+    </div>
+
+    <div class="field">
+     <label>Actual Arrival</label>
+     <input id="actual_arrival_at" type="datetime-local">
+    </div>
+   </div>
+  </div>
+
+  <!-- TRACKING UPDATE -->
+
+  <div class="card">
+   <div class="section-heading">
+    <div class="section-number">07</div>
+    <div>
+     <h2>Customer Tracking Update</h2>
+     <p class="card-intro">This information appears in the customer's shipment tracking history.</p>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Tracking Update Location</label>
+     <input id="update_location" placeholder="Example: Amsterdam Cargo Facility">
+    </div>
+
+    <div class="field">
+     <label>Update Date & Time</label>
+     <input id="event_time" type="datetime-local">
+    </div>
+
+    <div class="field full-width">
+     <label>Tracking Update Message</label>
+     <textarea id="update_description" placeholder="Example: Your shipment has arrived at the international sorting facility and is being prepared for the next stage of delivery."></textarea>
+    </div>
+   </div>
+  </div>
+
+  <!-- SAVE -->
+
+  <div class="card form-actions-card">
+   <h2>Save Shipment</h2>
+   <p class="card-intro">Review the information above before saving the shipment.</p>
+
+   <div class="actions">
+    <button class="btn" id="saveShipment" type="submit">Create Shipment</button>
+    <button class="btn secondary" type="button" onclick="resetForm()">Clear Form</button>
+    <button class="btn dark" type="button" onclick="showPage('shipments')">Cancel</button>
+   </div>
+
+   <div id="formMessage" class="message"></div>
+  </div>
+
+ </form>
+</section>
+
+<!-- CUSTOMER SUPPORT -->
+
+<section class="page" id="page-support">
+ <div class="page-heading">
+  <div>
+   <h1>Customer Support</h1>
+   <div class="subtitle">Manage customer conversations and replies.</div>
+  </div>
+  <button class="btn secondary" id="refreshSupport">Refresh Inbox</button>
+ </div>
+
+ <div class="card">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>Customer</th><th>Email</th><th>Tracking Number</th><th>Status</th><th>Created</th><th>Action</th></tr>
+    </thead>
+    <tbody id="supportRows"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="card hidden" id="conversationCard">
+  <h2 id="conversationTitle">Conversation</h2>
+  <div id="messageList"></div>
+
+  <form id="replyForm">
+   <label>Reply to customer</label>
+   <textarea id="replyText" required placeholder="Write your response..."></textarea>
+   <div class="actions">
+    <button class="btn" type="submit">Send Reply</button>
+    <button class="btn secondary" type="button" id="closeConversation">Close Conversation</button>
+   </div>
+  </form>
+ </div>
+</section>
+
+</main>
+</div>
 </div>
 
 <div id="toast"></div>
@@ -372,11 +621,13 @@ let shipments = [];
 let currentConversation = null;
 
 const $ = id => document.getElementById(id);
+
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
 /* INTERNATIONAL CURRENCY LIST */
+
 const currencyCodes = `
 AED AFN ALL AMD ANG AOA ARS AUD AWG AZN
 BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD
@@ -411,6 +662,7 @@ function populateCurrencies(){
  if(!select)return;
 
  const displayNames=new Intl.DisplayNames(["en"],{type:"currency"});
+
  const options=currencyCodes.map(code=>{
   let name;
   try{name=displayNames.of(code)||code;}
@@ -418,8 +670,9 @@ function populateCurrencies(){
 
   let symbol=code;
   try{
-   symbol=new Intl.NumberFormat("en",{style:"currency",currency:code})
-    .formatToParts(1).find(p=>p.type==="currency")?.value||code;
+   symbol=new Intl.NumberFormat("en",{
+    style:"currency",currency:code
+   }).formatToParts(1).find(p=>p.type==="currency")?.value||code;
   }catch(e){}
 
   return {code,name,symbol};
@@ -438,11 +691,13 @@ function toast(message){
  box.style.display="block";
  setTimeout(()=>box.style.display="none",3500);
 }
+
 function dateText(value){
  if(!value)return "—";
  const d=new Date(value);
  return isNaN(d)?"—":d.toLocaleString();
 }
+
 function localInput(value){
  if(!value)return "";
  const d=new Date(value);
@@ -450,20 +705,27 @@ function localInput(value){
  const offset=d.getTimezoneOffset()*60000;
  return new Date(d.getTime()-offset).toISOString().slice(0,16);
 }
+
 function badge(status){
  const s=(status||"").toLowerCase();
  let cls="";
+
  if(s.includes("deliver"))cls="delivered";
  else if(s.includes("cancel"))cls="cancelled";
  else if(s.includes("transit")||s.includes("depart")||s.includes("dispatch"))cls="transit";
+
  return `<span class="badge ${cls}">${esc(status||"Unknown")}</span>`;
 }
+
+/* NAVIGATION */
 
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+
  $("page-"+name).classList.add("active");
  document.querySelector(`[data-page="${name}"]`)?.classList.add("active");
+
  if(name==="shipments")loadShipments();
  if(name==="support")loadSupport();
 }
@@ -472,38 +734,53 @@ document.querySelectorAll(".nav-item").forEach(item=>{
  item.addEventListener("click",()=>showPage(item.dataset.page));
 });
 
+/* ADMIN AUTHENTICATION */
+
 async function checkAdmin(){
  const {data:{session}}=await db.auth.getSession();
+
  if(!session){
   $("loginScreen").classList.remove("hidden");
   $("app").classList.add("hidden");
   return;
  }
+
  const {data,error}=await db.from("support_admins")
   .select("user_id").eq("user_id",session.user.id).maybeSingle();
+
  if(error||!data){
   await db.auth.signOut();
   $("loginMessage").textContent="This account is not registered as an administrator.";
   return;
  }
+
  $("loginScreen").classList.add("hidden");
  $("app").classList.remove("hidden");
  $("adminEmail").textContent=session.user.email||"Administrator";
+
  await loadDashboard();
 }
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  $("loginButton").disabled=true;
  $("loginButton").textContent="Signing in...";
  $("loginMessage").textContent="";
+
  const {error}=await db.auth.signInWithPassword({
   email:$("loginEmail").value.trim(),
   password:$("loginPassword").value
  });
+
  $("loginButton").disabled=false;
  $("loginButton").textContent="Sign In";
- if(error){$("loginMessage").textContent=error.message;return;}
+
+ if(error){
+  $("loginMessage").textContent=error.message;
+  return;
+ }
+
  await checkAdmin();
 });
 
@@ -512,20 +789,29 @@ $("logoutButton").onclick=async()=>{
  location.reload();
 };
 
+/* SHIPMENT MANAGEMENT */
+
 async function loadShipments(){
  const {data,error}=await db.from("shipments")
   .select("*").order("created_at",{ascending:false});
- if(error){toast("Could not load shipments: "+error.message);return;}
+
+ if(error){
+  toast("Could not load shipments: "+error.message);
+  return;
+ }
+
  shipments=data||[];
  renderShipments();
 }
 
 function renderShipments(){
  const query=($("shipmentSearch").value||"").toLowerCase();
+
  const rows=shipments.filter(s=>
   [s.tracking_number,s.sender_name,s.destination,s.origin]
   .some(v=>(v||"").toLowerCase().includes(query))
  );
+
  $("shipmentRows").innerHTML=rows.length?rows.map(s=>`
   <tr>
    <td><strong>${esc(s.tracking_number)}</strong></td>
@@ -543,28 +829,44 @@ function renderShipments(){
 $("shipmentSearch").addEventListener("input",renderShipments);
 $("refreshShipments").onclick=loadShipments;
 
+/* DASHBOARD */
+
 async function loadDashboard(){
  await loadShipments();
+
  const total=shipments.length;
+
  $("totalShipments").textContent=total;
- $("transitShipments").textContent=shipments.filter(s=>(s.status||"").toLowerCase().includes("transit")).length;
- $("deliveredShipments").textContent=shipments.filter(s=>(s.status||"").toLowerCase().includes("deliver")).length;
+
+ $("transitShipments").textContent=shipments.filter(s=>
+  (s.status||"").toLowerCase().includes("transit")
+ ).length;
+
+ $("deliveredShipments").textContent=shipments.filter(s=>
+  (s.status||"").toLowerCase().includes("deliver")
+ ).length;
+
  $("recentShipments").innerHTML=shipments.slice(0,6).map(s=>`
-  <tr><td><strong>${esc(s.tracking_number)}</strong></td>
-  <td>${esc(s.destination)}</td><td>${badge(s.status)}</td>
-  <td>${esc(dateText(s.created_at))}</td></tr>`).join("")||
+  <tr>
+   <td><strong>${esc(s.tracking_number)}</strong></td>
+   <td>${esc(s.destination)}</td>
+   <td>${badge(s.status)}</td>
+   <td>${esc(dateText(s.created_at))}</td>
+  </tr>`).join("")||
   `<tr><td colspan="4" class="empty">No shipments have been created.</td></tr>`;
+
  await loadSupport();
 }
 
+/* FORM FIELDS */
+
 const fieldIds=[
- "sender_name","sender_email","sender_phone","sender_address",
- "receiver_name","receiver_email","receiver_phone","receiver_address",
+ "sender_name","sender_contact_person","sender_email","sender_phone","sender_address",
+ "receiver_name","receiver_contact_person","receiver_email","receiver_phone","receiver_address",
  "origin","destination","current_location","shipment_description",
  "status","estimated_delivery","departure_at","estimated_arrival_at",
  "actual_departure_at","actual_arrival_at","package_weight",
- "package_dimensions","package_count","shipping_method","shipment_cost",
- "currency"
+ "package_dimensions","package_count","shipping_method","shipment_cost","currency"
 ];
 
 function resetForm(){
@@ -572,81 +874,134 @@ function resetForm(){
  $("shipmentId").value="";
  $("package_count").value=1;
  $("currency").value="USD";
+
  $("formHeading").textContent="Create New Shipment";
- $("saveShipment").textContent="Save Shipment";
+ $("saveShipment").textContent="Create Shipment";
  $("formMessage").textContent="";
+
+ $("update_location").value="";
+ $("update_description").value="";
+ $("event_time").value="";
 }
+
+/* EDIT SHIPMENT */
 
 function editShipment(id){
  const s=shipments.find(x=>x.id===id);
  if(!s)return;
+
  resetForm();
+
  $("shipmentId").value=s.id;
+
  fieldIds.forEach(key=>{
   if($(key)){
    let value=s[key]??"";
-   if(["departure_at","estimated_arrival_at","actual_departure_at","actual_arrival_at"].includes(key))
+
+   if([
+    "departure_at","estimated_arrival_at",
+    "actual_departure_at","actual_arrival_at"
+   ].includes(key)){
     value=localInput(value);
+   }
+
    $(key).value=value;
   }
  });
+
  $("formHeading").textContent="Edit Shipment";
  $("saveShipment").textContent="Save Changes";
+
  $("update_location").value="";
  $("update_description").value="";
  $("event_time").value="";
+
  showPage("create");
 }
 
+/* DELETE SHIPMENT */
+
 async function deleteShipment(id){
  const s=shipments.find(x=>x.id===id);
+
  if(!s||!confirm("Delete shipment "+s.tracking_number+"? This also deletes its tracking history."))return;
+
  const {error}=await db.from("shipments").delete().eq("id",id);
- if(error){toast("Delete failed: "+error.message);return;}
+
+ if(error){
+  toast("Delete failed: "+error.message);
+  return;
+ }
+
  toast("Shipment deleted.");
  await loadDashboard();
 }
 
+/* SAVE OR UPDATE SHIPMENT */
+
 $("shipmentForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const button=$("saveShipment");
  button.disabled=true;
- button.textContent="Saving...";
+ button.textContent="Saving Shipment...";
 
  const id=$("shipmentId").value;
  const payload={};
 
  fieldIds.forEach(key=>{
   let value=$(key).value;
-  if(["departure_at","estimated_arrival_at","actual_departure_at","actual_arrival_at"].includes(key))
+
+  if([
+   "departure_at","estimated_arrival_at",
+   "actual_departure_at","actual_arrival_at"
+  ].includes(key)){
    value=value?new Date(value).toISOString():null;
-  if(key==="package_count")value=parseInt(value||"1",10);
-  if(key==="shipment_cost")value=value===""?null:Number(value);
+  }
+
+  if(key==="package_count"){
+   value=parseInt(value||"1",10);
+  }
+
+  if(key==="shipment_cost"){
+   value=value===""?null:Number(value);
+  }
+
   if(value==="")value=null;
+
   payload[key]=value;
  });
 
  let result;
+
  if(id){
   payload.updated_at=new Date().toISOString();
-  result=await db.from("shipments").update(payload).eq("id",id).select().single();
+
+  result=await db.from("shipments")
+   .update(payload).eq("id",id).select().single();
  }else{
-  result=await db.from("shipments").insert(payload).select().single();
+  result=await db.from("shipments")
+   .insert(payload).select().single();
  }
 
  if(result.error){
   $("formMessage").textContent=result.error.message;
   button.disabled=false;
-  button.textContent=id?"Save Changes":"Save Shipment";
+  button.textContent=id?"Save Changes":"Create Shipment";
   return;
  }
 
  const saved=result.data;
- const updateLocation=$("update_location").value.trim()||saved.current_location||saved.origin;
+
+ const updateLocation=$("update_location").value.trim()||
+  saved.current_location||saved.origin;
+
  const updateDescription=$("update_description").value.trim()||
   (id?"Shipment information updated.":"Shipment registered in the SkyRoute logistics system.");
+
  const eventTime=$("event_time").value?
-  new Date($("event_time").value).toISOString():new Date().toISOString();
+  new Date($("event_time").value).toISOString():
+  new Date().toISOString();
 
  const historyResult=await db.from("shipment_updates").insert({
   shipment_id:saved.id,
@@ -663,24 +1018,42 @@ $("shipmentForm").addEventListener("submit",async e=>{
  }
 
  if(!id){
-  alert("Your new SkyRoute tracking number is:\n\n"+saved.tracking_number+
-   "\n\nShare this number with your customer.");
+  alert(
+   "Your new SkyRoute tracking number is:\n\n"+
+   saved.tracking_number+
+   "\n\nShare this number with your customer."
+  );
  }else{
-  alert("Shipment updated successfully.\n\nTracking number: "+saved.tracking_number);
+  alert(
+   "Shipment updated successfully.\n\nTracking number: "+
+   saved.tracking_number
+  );
  }
 
  resetForm();
+
  button.disabled=false;
+
  await loadDashboard();
  showPage("shipments");
 });
 
+/* CUSTOMER SUPPORT */
+
 async function loadSupport(){
  const {data,error}=await db.from("support_conversations")
   .select("*").order("updated_at",{ascending:false});
- if(error){toast("Support inbox: "+error.message);return;}
+
+ if(error){
+  toast("Support inbox: "+error.message);
+  return;
+ }
+
  const conversations=data||[];
- $("supportCount").textContent=conversations.filter(c=>c.status!=="closed").length;
+
+ $("supportCount").textContent=
+  conversations.filter(c=>c.status!=="closed").length;
+
  $("supportRows").innerHTML=conversations.length?conversations.map(c=>`
   <tr>
    <td>${esc(c.customer_name)}</td>
@@ -694,59 +1067,101 @@ async function loadSupport(){
 
 async function openConversation(id){
  currentConversation=id;
+
  const {data:conversation,error}=await db.from("support_conversations")
   .select("*").eq("id",id).single();
- if(error){toast(error.message);return;}
+
+ if(error){
+  toast(error.message);
+  return;
+ }
+
  $("conversationCard").classList.remove("hidden");
  $("conversationTitle").textContent="Conversation with "+conversation.customer_name;
+
  const {data:messages,error:messageError}=await db.from("support_messages")
   .select("*").eq("conversation_id",id).order("created_at",{ascending:true});
- if(messageError){toast(messageError.message);return;}
+
+ if(messageError){
+  toast(messageError.message);
+  return;
+ }
+
  $("messageList").innerHTML=(messages||[]).map(m=>`
   <div class="update-item">
    <strong>${esc(m.sender_type==="admin"?"SkyRoute Support":"Customer")}</strong>
    <div>${esc(m.message)}</div>
    <div class="muted small">${esc(dateText(m.created_at))}</div>
   </div>`).join("")||`<p class="muted">No messages yet.</p>`;
+
  $("conversationCard").scrollIntoView({behavior:"smooth"});
 }
 
+/* REPLY TO CUSTOMER */
+
 $("replyForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  if(!currentConversation)return;
+
  const message=$("replyText").value.trim();
  if(!message)return;
+
  const {error}=await db.from("support_messages").insert({
   conversation_id:currentConversation,
   sender_type:"admin",
   message
  });
- if(error){toast("Reply failed: "+error.message);return;}
+
+ if(error){
+  toast("Reply failed: "+error.message);
+  return;
+ }
+
  await db.from("support_conversations")
-  .update({updated_at:new Date().toISOString(),status:"open"})
+  .update({
+   updated_at:new Date().toISOString(),
+   status:"open"
+  })
   .eq("id",currentConversation);
+
  $("replyText").value="";
+
  await openConversation(currentConversation);
  toast("Reply sent.");
 });
 
+/* CLOSE CONVERSATION */
+
 $("closeConversation").onclick=async()=>{
  if(!currentConversation)return;
+
  const {error}=await db.from("support_conversations")
-  .update({status:"closed",updated_at:new Date().toISOString()})
+  .update({
+   status:"closed",
+   updated_at:new Date().toISOString()
+  })
   .eq("id",currentConversation);
- if(error){toast(error.message);return;}
+
+ if(error){
+  toast(error.message);
+  return;
+ }
+
  $("conversationCard").classList.add("hidden");
  currentConversation=null;
+
  await loadSupport();
  toast("Conversation closed.");
 };
 
 $("refreshSupport").onclick=loadSupport;
 
-/* Load currency options before the dashboard opens */
+/* START */
+
 populateCurrencies();
 checkAdmin();
+
 </script>
 </body>
 </html>
