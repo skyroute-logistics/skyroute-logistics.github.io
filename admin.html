@@ -2,419 +2,675 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b35">
 <title>SkyRoute | Admin Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
-  --navy:#08172e;
+  --navy:#071b35;
   --blue:#1769ff;
-  --bg:#f3f6fb;
+  --light:#f3f6fb;
   --white:#fff;
-  --text:#17243a;
-  --muted:#8190a5;
-  --border:#e8edf4;
+  --text:#182943;
+  --muted:#718096;
+  --border:#e3eaf3;
+  --green:#0b9b69;
+  --red:#dc3545;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-button,input{font:inherit}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text)}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#07152c,#123c70)}
-.login-box{background:white;width:100%;max-width:410px;padding:35px;border-radius:20px;box-shadow:0 20px 70px #0004}
-.logo{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-1px}
-.logo span{color:var(--blue)}
-.login-box p{color:var(--muted);font-size:14px;line-height:1.6}
-.login-box input{width:100%;padding:14px;margin:8px 0;border:1px solid var(--border);border-radius:9px;outline:none}
-.login-box input:focus{border-color:var(--blue)}
-.primary{background:var(--blue);color:white;border:0;padding:14px 18px;border-radius:9px;font-weight:bold}
-.login-box .primary{width:100%;margin-top:12px}
-.error{color:#d33;font-size:13px;margin-top:12px}
-#app{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:var(--navy);color:white;padding:25px 18px;z-index:5}
-.brand{font-size:23px;font-weight:800;padding:5px 10px 35px}
-.brand span{color:#4d94ff}
-.nav-label{font-size:10px;color:#8194b0;letter-spacing:2px;padding:15px 12px}
-.nav-item{padding:14px 13px;border-radius:9px;margin:5px 0;color:#bdc9da;font-size:14px}
-.nav-item.active{background:#173967;color:white}
-.nav-item .icon{display:inline-block;width:30px}
-.sidebar-bottom{position:absolute;bottom:25px;left:18px;right:18px}
-.sidebar-bottom button{width:100%;padding:13px;background:#172d4b;color:white;border:0;border-radius:9px}
-.main{margin-left:245px;padding:28px 32px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
-.topbar h1{font-size:25px;margin:0}
-.topbar p{color:var(--muted);font-size:13px;margin:7px 0 0}
-.admin-badge{background:white;padding:12px 16px;border-radius:10px;font-size:12px;color:#52647c}
-.welcome{background:linear-gradient(110deg,#102c50,#1769ff);color:white;border-radius:17px;padding:27px;margin-bottom:25px}
-.welcome h2{margin:0 0 8px;font-size:22px}
-.welcome p{margin:0;color:#d6e6ff;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
-.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:20px}
-.stat small{color:var(--muted);font-size:12px}
-.stat h2{font-size:27px;margin:13px 0 5px}
-.stat .symbol{font-size:22px;color:var(--blue)}
-.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:22px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.panel-head h3{margin:0;font-size:17px}
-.search{width:100%;max-width:330px;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none}
-.inbox-layout{display:grid;grid-template-columns:320px 1fr;min-height:440px}
-.conversation-list{border-right:1px solid var(--border);padding-right:15px}
-.conversation{padding:15px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
-.conversation.selected{border-color:var(--blue);background:#f1f6ff}
-.conversation strong{font-size:13px}
-.conversation p{font-size:12px;color:var(--muted);margin:7px 0}
-.status{font-size:10px;padding:5px 8px;border-radius:20px;background:#e8f8ef;color:#16834a}
-.chat{padding-left:20px;display:flex;flex-direction:column;min-width:0}
-.chat-title{border-bottom:1px solid var(--border);padding:0 0 15px}
-.chat-title h3{font-size:15px;margin:0 0 6px}
-.chat-title p{font-size:12px;color:var(--muted);margin:0}
-.messages{flex:1;min-height:250px;max-height:380px;overflow-y:auto;padding:15px 0}
-.message{padding:12px 14px;border-radius:12px;margin:9px 0;max-width:85%;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.message.customer{background:#f0f3f8}
-.message.admin{background:#1769ff;color:white;margin-left:auto}
-.message small{display:block;font-size:10px;opacity:.7;margin-top:6px}
-.reply{display:flex;gap:8px;margin-top:12px}
-.reply input{flex:1;min-width:0;padding:13px;border:1px solid var(--border);border-radius:9px}
-.reply button{border:0;background:var(--blue);color:white;border-radius:9px;padding:0 18px}
-.empty{color:var(--muted);font-size:13px;text-align:center;padding:50px 10px}
-.notice{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:950px){
-.sidebar{width:70px;padding:20px 9px}
-.brand{font-size:0;padding:5px 5px 35px}
-.brand:after{content:"S";font-size:24px;color:#4d94ff}
-.nav-label{display:none}
-.nav-item{font-size:0;text-align:center;padding:14px 5px}
-.nav-item .icon{font-size:19px;width:auto}
-.sidebar-bottom{left:8px;right:8px}
-.sidebar-bottom button{font-size:0}
-.sidebar-bottom button:after{content:"↪";font-size:20px}
-.main{margin-left:70px;padding:22px 16px}
-.stats{grid-template-columns:repeat(2,1fr)}
+.hidden{display:none!important}
+
+.login-screen{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:linear-gradient(135deg,#071b35,#123e70)
 }
-@media(max-width:600px){
-.topbar{align-items:flex-start;flex-direction:column}
-.inbox-layout{grid-template-columns:1fr}
-.conversation-list{border-right:0;border-bottom:1px solid var(--border);padding:0 0 15px}
-.chat{padding:20px 0 0}
-.panel{padding:15px}
-.stats{gap:9px}
-.stat{padding:14px}
-.stat h2{font-size:23px}
+.login-box{
+ width:100%;max-width:420px;background:white;padding:35px;
+ border-radius:18px;box-shadow:0 20px 60px #0003
+}
+.logo{font-size:25px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.logo span{color:var(--blue)}
+.login-box p{color:var(--muted);line-height:1.5}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:8px;background:white;color:var(--text);outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+.btn{
+ border:0;border-radius:8px;padding:12px 17px;
+ background:var(--blue);color:white;font-weight:700
+}
+.btn:hover{opacity:.9}
+.btn.secondary{background:#eaf1ff;color:var(--blue)}
+.btn.danger{background:#fff0f0;color:var(--red)}
+.btn.dark{background:var(--navy)}
+.btn.full{width:100%;margin-top:18px}
+.message{margin-top:12px;font-size:13px;color:var(--red)}
+
+.app{min-height:100vh}
+.topbar{
+ height:68px;background:var(--navy);color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 25px;position:sticky;top:0;z-index:5
+}
+.topbar .logo{color:white;margin:0}
+.topbar .logo span{color:#69a2ff}
+.top-actions{display:flex;align-items:center;gap:12px}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{
+ width:235px;background:white;border-right:1px solid var(--border);
+ padding:22px 14px;flex-shrink:0
+}
+.nav-title{font-size:11px;color:#9aa7b8;font-weight:800;padding:12px}
+.nav-item{
+ padding:13px 14px;border-radius:9px;margin-bottom:5px;
+ cursor:pointer;font-weight:600;font-size:14px;color:#53647c
+}
+.nav-item:hover,.nav-item.active{background:#eaf1ff;color:var(--blue)}
+.main{padding:28px;width:100%;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:25px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
+.stat{
+ background:white;border:1px solid var(--border);border-radius:13px;
+ padding:20px
+}
+.stat small{color:var(--muted);font-weight:600}
+.stat strong{display:block;font-size:29px;margin-top:10px;color:var(--navy)}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:22px;margin-bottom:20px
+}
+.card h2{font-size:17px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.field.full-width{grid-column:1/-1}
+textarea{min-height:85px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td{font-weight:500}
+.badge{display:inline-block;padding:6px 9px;border-radius:20px;background:#eaf1ff;color:var(--blue);font-size:11px;font-weight:700}
+.badge.delivered{background:#e5f8ef;color:#078451}
+.badge.cancelled{background:#fff0f0;color:#c83242}
+.badge.transit{background:#fff5df;color:#a36a00}
+.muted{color:var(--muted)}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.search-row{display:flex;gap:10px;margin-bottom:15px}
+.search-row input{max-width:400px}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+.update-item{padding:13px;border:1px solid var(--border);border-radius:9px;margin:10px 0}
+.update-item strong{display:block;margin-bottom:5px}
+.small{font-size:12px}
+#toast{
+ position:fixed;bottom:20px;right:20px;background:var(--navy);
+ color:white;padding:14px 18px;border-radius:9px;display:none;z-index:20;
+ box-shadow:0 5px 25px #0003
+}
+@media(max-width:850px){
+ .layout{display:block}
+ .sidebar{width:100%;display:flex;overflow-x:auto;padding:10px;gap:5px;border-right:0}
+ .nav-title{display:none}
+ .nav-item{white-space:nowrap;margin:0;padding:11px}
+ .main{padding:17px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ .topbar{padding:0 14px}
+ .topbar .logo{font-size:19px}
+ .grid{grid-template-columns:1fr}
+ .field.full-width{grid-column:auto}
+ .card{padding:16px}
+ .stats{gap:9px}
+ .stat{padding:14px}
+ .stat strong{font-size:23px}
+ .login-box{padding:25px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="login-wrap" id="loginScreen">
-  <div class="login-box">
-    <div class="logo">SKYROUTE<span>.</span></div>
-    <p>Log in to your secure logistics control center.</p>
-    <input id="email" type="email" placeholder="Administrator email">
-    <input id="password" type="password" placeholder="Password">
-    <button class="primary" id="loginButton" onclick="login()">Sign in securely</button>
-    <div class="error" id="loginError"></div>
-  </div>
-</div>
+<section id="loginScreen" class="login-screen">
+ <div class="login-box">
+  <div class="logo">SKYROUTE<span> LOGISTICS</span></div>
+  <p>Administrator access. Sign in to manage shipments and customer support.</p>
+  <form id="loginForm">
+   <label>Email address</label>
+   <input id="loginEmail" type="email" required autocomplete="username">
+   <label>Password</label>
+   <input id="loginPassword" type="password" required autocomplete="current-password">
+   <button class="btn full" type="submit" id="loginButton">Sign In</button>
+   <div id="loginMessage" class="message"></div>
+  </form>
+ </div>
+</section>
 
-<div id="app">
+<div id="app" class="app hidden">
+ <header class="topbar">
+  <div class="logo">SKYROUTE<span> ADMIN</span></div>
+  <div class="top-actions">
+   <span id="adminEmail" class="small"></span>
+   <button class="btn secondary" id="logoutButton">Logout</button>
+  </div>
+ </header>
+
+ <div class="layout">
   <aside class="sidebar">
-    <div class="brand">SKYROUTE<span>.</span></div>
-    <div class="nav-label">WORKSPACE</div>
-    <div class="nav-item active"><span class="icon">▦</span>Overview</div>
-    <div class="nav-item"><span class="icon">📦</span>Shipments</div>
-    <div class="nav-item"><span class="icon">✉</span>Customer Support</div>
-    <div class="nav-item"><span class="icon">📍</span>Tracking</div>
-    <div class="nav-label">MANAGEMENT</div>
-    <div class="nav-item"><span class="icon">⚙</span>Settings</div>
-    <div class="sidebar-bottom">
-      <button onclick="logout()">Sign out</button>
-    </div>
+   <div class="nav-title">WORKSPACE</div>
+   <div class="nav-item active" data-page="overview">▦ Overview</div>
+   <div class="nav-item" data-page="shipments">▤ Shipments</div>
+   <div class="nav-item" data-page="create">＋ Create Shipment</div>
+   <div class="nav-item" data-page="support">✉ Customer Support</div>
   </aside>
 
   <main class="main">
-    <div class="topbar">
-      <div>
-        <h1>Control Center</h1>
-        <p>Welcome back. Here's your operations overview.</p>
-      </div>
-      <div class="admin-badge">● Administrator access</div>
+
+   <section class="page active" id="page-overview">
+    <div class="page-heading">
+     <div><h1>Dashboard Overview</h1><div class="subtitle">Welcome to your SkyRoute control center.</div></div>
+     <button class="btn" onclick="showPage('create')">＋ New Shipment</button>
+    </div>
+    <div class="stats">
+     <div class="stat"><small>Total Shipments</small><strong id="totalShipments">0</strong></div>
+     <div class="stat"><small>In Transit</small><strong id="transitShipments">0</strong></div>
+     <div class="stat"><small>Delivered</small><strong id="deliveredShipments">0</strong></div>
+     <div class="stat"><small>Support Requests</small><strong id="supportCount">0</strong></div>
+    </div>
+    <div class="card">
+     <h2>Recent Shipments</h2>
+     <div class="table-wrap">
+      <table><thead><tr><th>Tracking Number</th><th>Destination</th><th>Status</th><th>Created</th></tr></thead>
+      <tbody id="recentShipments"></tbody></table>
+     </div>
+    </div>
+   </section>
+
+   <section class="page" id="page-shipments">
+    <div class="page-heading">
+     <div><h1>Shipment Management</h1><div class="subtitle">View and manage all registered shipments.</div></div>
+     <button class="btn" onclick="showPage('create')">＋ Create Shipment</button>
+    </div>
+    <div class="card">
+     <div class="search-row">
+      <input id="shipmentSearch" placeholder="Search tracking number, sender or destination...">
+      <button class="btn secondary" id="refreshShipments">Refresh</button>
+     </div>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Tracking Number</th><th>Sender</th><th>Destination</th><th>Status</th><th>ETA</th><th>Action</th></tr></thead>
+       <tbody id="shipmentRows"></tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+
+   <section class="page" id="page-create">
+    <div class="page-heading">
+     <div><h1 id="formHeading">Create New Shipment</h1><div class="subtitle">Enter the shipment information below.</div></div>
+     <button class="btn secondary" onclick="showPage('shipments')">Back to Shipments</button>
     </div>
 
-    <section class="welcome">
-      <h2>Welcome to SkyRoute Logistics</h2>
-      <p>Your central workspace for shipment operations and customer communication.</p>
-    </section>
+    <form id="shipmentForm">
+     <input type="hidden" id="shipmentId">
 
-    <section class="stats">
-      <div class="stat"><span class="symbol">▣</span><br><small>Total conversations</small><h2 id="totalCount">0</h2></div>
-      <div class="stat"><span class="symbol">✉</span><br><small>Open conversations</small><h2 id="openCount">0</h2></div>
-      <div class="stat"><span class="symbol">✓</span><br><small>Closed conversations</small><h2 id="closedCount">0</h2></div>
-      <div class="stat"><span class="symbol">◷</span><br><small>Last refreshed</small><h2 style="font-size:16px" id="lastRefresh">—</h2></div>
-    </section>
+     <div class="card">
+      <h2>Sender Information</h2>
+      <div class="grid">
+       <div class="field"><label>Sender Full Name *</label><input id="sender_name" required></div>
+       <div class="field"><label>Sender Email</label><input id="sender_email" type="email"></div>
+       <div class="field"><label>Sender Phone</label><input id="sender_phone"></div>
+       <div class="field full-width"><label>Sender Address</label><textarea id="sender_address"></textarea></div>
+      </div>
+     </div>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h3>Customer Support Inbox</h3>
-        <button class="primary" onclick="loadConversations()">↻ Refresh</button>
+     <div class="card">
+      <h2>Receiver Information</h2>
+      <div class="grid">
+       <div class="field"><label>Receiver Full Name *</label><input id="receiver_name" required></div>
+       <div class="field"><label>Receiver Email</label><input id="receiver_email" type="email"></div>
+       <div class="field"><label>Receiver Phone</label><input id="receiver_phone"></div>
+       <div class="field full-width"><label>Receiver Address</label><textarea id="receiver_address"></textarea></div>
       </div>
-      <div class="inbox-layout">
-        <div class="conversation-list">
-          <input class="search" id="searchBox" placeholder="Search customer or tracking number..." oninput="renderConversations()">
-          <div id="conversationList" style="margin-top:15px">
-            <div class="empty">Loading conversations...</div>
-          </div>
-        </div>
-        <div class="chat">
-          <div class="chat-title">
-            <h3 id="chatName">Select a conversation</h3>
-            <p id="chatDetails">Customer messages will appear here.</p>
-          </div>
-          <div class="messages" id="messages">
-            <div class="empty">Choose a conversation to view messages.</div>
-          </div>
-          <div class="reply">
-            <input id="replyText" placeholder="Write your reply..." disabled>
-            <button id="sendButton" onclick="sendReply()" disabled>Send</button>
-          </div>
-          <div class="notice" id="chatNotice">Text replies are available in this dashboard.</div>
-        </div>
+     </div>
+
+     <div class="card">
+      <h2>Shipment Route & Status</h2>
+      <div class="grid">
+       <div class="field"><label>Origin *</label><input id="origin" required placeholder="City, Country"></div>
+       <div class="field"><label>Destination *</label><input id="destination" required placeholder="City, Country"></div>
+       <div class="field"><label>Current Location</label><input id="current_location"></div>
+       <div class="field"><label>Shipment Status *</label>
+        <select id="status" required>
+         <option value="Shipment Registered">Shipment Registered</option>
+         <option value="Processing">Processing</option>
+         <option value="Picked Up">Picked Up</option>
+         <option value="In Transit">In Transit</option>
+         <option value="Departed">Departed</option>
+         <option value="Arrived at Facility">Arrived at Facility</option>
+         <option value="Out for Delivery">Out for Delivery</option>
+         <option value="Delivered">Delivered</option>
+         <option value="On Hold">On Hold</option>
+         <option value="Exception">Exception</option>
+         <option value="Cancelled">Cancelled</option>
+        </select>
+       </div>
+       <div class="field full-width"><label>Shipment Description</label><textarea id="shipment_description" placeholder="Describe the goods being shipped"></textarea></div>
       </div>
-    </section>
+     </div>
+
+     <div class="card">
+      <h2>Package Information</h2>
+      <div class="grid">
+       <div class="field"><label>Package Weight</label><input id="package_weight" placeholder="e.g. 25 kg"></div>
+       <div class="field"><label>Package Dimensions</label><input id="package_dimensions" placeholder="e.g. 60 × 40 × 30 cm"></div>
+       <div class="field"><label>Number of Packages</label><input id="package_count" type="number" min="1" value="1"></div>
+       <div class="field"><label>Shipping Method</label>
+        <select id="shipping_method">
+         <option value="">Select method</option>
+         <option>Air Freight</option><option>Sea Freight</option>
+         <option>Road Transport</option><option>Express Delivery</option>
+         <option>Standard Delivery</option><option>Parcel Delivery</option>
+        </select>
+       </div>
+       <div class="field"><label>Shipment Cost</label><input id="shipment_cost" type="number" min="0" step="0.01"></div>
+       <div class="field"><label>Estimated Delivery Date</label><input id="estimated_delivery" type="date"></div>
+      </div>
+     </div>
+
+     <div class="card">
+      <h2>Departure & Arrival Schedule</h2>
+      <div class="grid">
+       <div class="field"><label>Scheduled Departure</label><input id="departure_at" type="datetime-local"></div>
+       <div class="field"><label>Estimated Arrival</label><input id="estimated_arrival_at" type="datetime-local"></div>
+       <div class="field"><label>Actual Departure</label><input id="actual_departure_at" type="datetime-local"></div>
+       <div class="field"><label>Actual Arrival</label><input id="actual_arrival_at" type="datetime-local"></div>
+      </div>
+     </div>
+
+     <div class="card">
+      <h2>Tracking Update</h2>
+      <p class="subtitle">This update will appear in the customer's tracking history.</p>
+      <div class="grid">
+       <div class="field"><label>Update Location</label><input id="update_location" placeholder="Current facility or city"></div>
+       <div class="field"><label>Update Date & Time</label><input id="event_time" type="datetime-local"></div>
+       <div class="field full-width"><label>Update Description</label><textarea id="update_description" placeholder="Explain the latest shipment activity"></textarea></div>
+      </div>
+      <div class="actions">
+       <button class="btn" id="saveShipment" type="submit">Save Shipment</button>
+       <button class="btn secondary" type="button" onclick="resetForm()">Clear Form</button>
+      </div>
+      <div id="formMessage" class="message"></div>
+     </div>
+    </form>
+   </section>
+
+   <section class="page" id="page-support">
+    <div class="page-heading">
+     <div><h1>Customer Support</h1><div class="subtitle">Manage customer conversations and replies.</div></div>
+     <button class="btn secondary" id="refreshSupport">Refresh Inbox</button>
+    </div>
+    <div class="card">
+     <div class="table-wrap">
+      <table><thead><tr><th>Customer</th><th>Email</th><th>Tracking Number</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+       <tbody id="supportRows"></tbody>
+      </table>
+     </div>
+    </div>
+    <div class="card hidden" id="conversationCard">
+     <h2 id="conversationTitle">Conversation</h2>
+     <div id="messageList"></div>
+     <form id="replyForm">
+      <label>Reply to customer</label>
+      <textarea id="replyText" required placeholder="Write your response..."></textarea>
+      <div class="actions">
+       <button class="btn" type="submit">Send Reply</button>
+       <button class="btn secondary" type="button" id="closeConversation">Close Conversation</button>
+      </div>
+     </form>
+    </div>
+   </section>
+
   </main>
+ </div>
 </div>
+
+<div id="toast"></div>
 
 <script>
 const SUPABASE_URL = "https://czmbsupkjtbpsunmqziq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_gN-oDLVVyJ7VJAfF7ODnLg_-fa9zdao";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let db;
-let conversations = [];
-let selectedConversation = null;
-let currentUser = null;
+let shipments = [];
+let currentConversation = null;
 
-function showError(message) {
-  document.getElementById("loginError").textContent = message;
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function toast(message){
+ const box=$("toast");
+ box.textContent=message;
+ box.style.display="block";
+ setTimeout(()=>box.style.display="none",3500);
+}
+function dateText(value){
+ if(!value)return "—";
+ const d=new Date(value);
+ return isNaN(d)?"—":d.toLocaleString();
+}
+function localInput(value){
+ if(!value)return "";
+ const d=new Date(value);
+ if(isNaN(d))return "";
+ const offset=d.getTimezoneOffset()*60000;
+ return new Date(d.getTime()-offset).toISOString().slice(0,16);
+}
+function badge(status){
+ const s=(status||"").toLowerCase();
+ let cls="";
+ if(s.includes("deliver"))cls="delivered";
+ else if(s.includes("cancel"))cls="cancelled";
+ else if(s.includes("transit")||s.includes("depart"))cls="transit";
+ return `<span class="badge ${cls}">${esc(status||"Unknown")}</span>`;
 }
 
-async function login() {
-  const button = document.getElementById("loginButton");
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  showError("");
-
-  if (!window.supabase) {
-    showError("The login service did not load. Check your internet connection and refresh.");
-    return;
-  }
-
-  if (!email || !password) {
-    showError("Please enter your email and password.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Signing in...";
-
-  try {
-    const result = await Promise.race([
-      db.auth.signInWithPassword({email, password}),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Login timed out. Please refresh and try again.")), 15000)
-      )
-    ]);
-
-    if (result.error) throw result.error;
-
-    currentUser = result.data.user;
-
-    const adminCheck = await db
-      .from("support_admins")
-      .select("user_id")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (adminCheck.error) throw adminCheck.error;
-
-    if (!adminCheck.data) {
-      await db.auth.signOut();
-      throw new Error("This account is not registered as a SkyRoute administrator.");
-    }
-
-    document.getElementById("loginScreen").style.display = "none";
-    document.getElementById("app").style.display = "block";
-
-    await loadConversations();
-
-  } catch (error) {
-    showError(error.message || "Unable to sign in. Please try again.");
-    button.disabled = false;
-    button.textContent = "Sign in securely";
-  }
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+ $("page-"+name).classList.add("active");
+ document.querySelector(`[data-page="${name}"]`)?.classList.add("active");
+ if(name==="shipments")loadShipments();
+ if(name==="support")loadSupport();
 }
 
-async function logout() {
-  await db.auth.signOut();
-  location.reload();
-}
-
-async function loadConversations() {
-  const list = document.getElementById("conversationList");
-  list.innerHTML = '<div class="empty">Loading conversations...</div>';
-
-  const {data, error} = await db
-    .from("support_conversations")
-    .select("*")
-    .order("updated_at", {ascending:false});
-
-  if (error) {
-    list.innerHTML = '<div class="empty">Unable to load conversations. Check your database permissions.</div>';
-    return;
-  }
-
-  conversations = data || [];
-
-  document.getElementById("totalCount").textContent = conversations.length;
-  document.getElementById("openCount").textContent =
-    conversations.filter(c => c.status === "open").length;
-  document.getElementById("closedCount").textContent =
-    conversations.filter(c => c.status === "closed").length;
-  document.getElementById("lastRefresh").textContent =
-    new Date().toLocaleTimeString();
-
-  renderConversations();
-}
-
-function renderConversations() {
-  const list = document.getElementById("conversationList");
-  const search = document.getElementById("searchBox").value.toLowerCase();
-
-  const filtered = conversations.filter(c =>
-    (c.customer_name || "").toLowerCase().includes(search) ||
-    (c.customer_email || "").toLowerCase().includes(search) ||
-    (c.tracking_number || "").toLowerCase().includes(search)
-  );
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty">No conversations found.</div>';
-    return;
-  }
-
-  list.innerHTML = filtered.map(c => `
-    <div class="conversation ${selectedConversation === c.id ? "selected" : ""}"
-         onclick="selectConversation('${c.id}')">
-      <strong>${escapeHTML(c.customer_name || "Customer")}</strong>
-      <p>${escapeHTML(c.customer_email || "")}</p>
-      <p>Tracking: ${escapeHTML(c.tracking_number || "Not provided")}</p>
-      <span class="status">${escapeHTML(c.status || "open")}</span>
-    </div>
-  `).join("");
-}
-
-async function selectConversation(id) {
-  selectedConversation = id;
-  const conversation = conversations.find(c => c.id === id);
-  if (!conversation) return;
-
-  document.getElementById("chatName").textContent = conversation.customer_name || "Customer";
-  document.getElementById("chatDetails").textContent =
-    (conversation.customer_email || "") + " • " +
-    (conversation.tracking_number || "No tracking number");
-
-  document.getElementById("replyText").disabled = false;
-  document.getElementById("sendButton").disabled = false;
-
-  renderConversations();
-  await loadMessages();
-}
-
-async function loadMessages() {
-  const box = document.getElementById("messages");
-  box.innerHTML = '<div class="empty">Loading messages...</div>';
-
-  const {data, error} = await db
-    .from("support_messages")
-    .select("*")
-    .eq("conversation_id", selectedConversation)
-    .order("created_at", {ascending:true});
-
-  if (error) {
-    box.innerHTML = '<div class="empty">Unable to load messages.</div>';
-    return;
-  }
-
-  if (!data || !data.length) {
-    box.innerHTML = '<div class="empty">No messages in this conversation yet.</div>';
-    return;
-  }
-
-  box.innerHTML = data.map(m => `
-    <div class="message ${m.sender_type === "admin" ? "admin" : "customer"}">
-      ${escapeHTML(m.message || "Attachment")}
-      <small>${m.sender_type === "admin" ? "SkyRoute Support" : "Customer"} • ${new Date(m.created_at).toLocaleString()}</small>
-    </div>
-  `).join("");
-
-  box.scrollTop = box.scrollHeight;
-}
-
-async function sendReply() {
-  const input = document.getElementById("replyText");
-  const button = document.getElementById("sendButton");
-  const message = input.value.trim();
-
-  if (!selectedConversation || !message) return;
-
-  button.disabled = true;
-  button.textContent = "...";
-
-  const {error} = await db.from("support_messages").insert({
-    conversation_id: selectedConversation,
-    sender_type: "admin",
-    message: message
-  });
-
-  button.disabled = false;
-  button.textContent = "Send";
-
-  if (error) {
-    document.getElementById("chatNotice").textContent =
-      "Reply failed: " + error.message;
-    return;
-  }
-
-  input.value = "";
-  document.getElementById("chatNotice").textContent = "Reply sent.";
-  await loadMessages();
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.supabase) {
-    showError("Login service unavailable. Refresh the page.");
-    return;
-  }
-
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  document.getElementById("password").addEventListener("keydown", event => {
-    if (event.key === "Enter") login();
-  });
-
-  db.auth.getSession().then(async ({data}) => {
-    if (data.session) {
-      document.getElementById("email").value = data.session.user.email || "";
-    }
-  });
+document.querySelectorAll(".nav-item").forEach(item=>{
+ item.addEventListener("click",()=>showPage(item.dataset.page));
 });
+
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){
+  $("loginScreen").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  return;
+ }
+ const {data,error}=await db.from("support_admins")
+  .select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error||!data){
+  await db.auth.signOut();
+  $("loginMessage").textContent="This account is not registered as an administrator.";
+  return;
+ }
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("adminEmail").textContent=session.user.email||"Administrator";
+ await loadDashboard();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("loginButton").disabled=true;
+ $("loginButton").textContent="Signing in...";
+ $("loginMessage").textContent="";
+ const {error}=await db.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+ $("loginButton").disabled=false;
+ $("loginButton").textContent="Sign In";
+ if(error){$("loginMessage").textContent=error.message;return;}
+ await checkAdmin();
+});
+
+$("logoutButton").onclick=async()=>{
+ await db.auth.signOut();
+ location.reload();
+};
+
+async function loadShipments(){
+ const {data,error}=await db.from("shipments")
+  .select("*").order("created_at",{ascending:false});
+ if(error){toast("Could not load shipments: "+error.message);return;}
+ shipments=data||[];
+ renderShipments();
+}
+
+function renderShipments(){
+ const query=($("shipmentSearch").value||"").toLowerCase();
+ const rows=shipments.filter(s=>
+  [s.tracking_number,s.sender_name,s.destination,s.origin]
+  .some(v=>(v||"").toLowerCase().includes(query))
+ );
+ $("shipmentRows").innerHTML=rows.length?rows.map(s=>`
+  <tr>
+   <td><strong>${esc(s.tracking_number)}</strong></td>
+   <td>${esc(s.sender_name)}</td>
+   <td>${esc(s.destination)}</td>
+   <td>${badge(s.status)}</td>
+   <td>${esc(s.estimated_delivery||"—")}</td>
+   <td>
+    <button class="btn secondary" onclick="editShipment('${s.id}')">Edit</button>
+    <button class="btn danger" onclick="deleteShipment('${s.id}')">Delete</button>
+   </td>
+  </tr>`).join(""):`<tr><td colspan="6" class="empty">No shipments found.</td></tr>`;
+}
+
+$("shipmentSearch").addEventListener("input",renderShipments);
+$("refreshShipments").onclick=loadShipments;
+
+async function loadDashboard(){
+ await loadShipments();
+ const total=shipments.length;
+ $("totalShipments").textContent=total;
+ $("transitShipments").textContent=shipments.filter(s=>(s.status||"").toLowerCase().includes("transit")).length;
+ $("deliveredShipments").textContent=shipments.filter(s=>(s.status||"").toLowerCase().includes("deliver")).length;
+ $("recentShipments").innerHTML=shipments.slice(0,6).map(s=>`
+  <tr><td><strong>${esc(s.tracking_number)}</strong></td>
+  <td>${esc(s.destination)}</td><td>${badge(s.status)}</td>
+  <td>${esc(dateText(s.created_at))}</td></tr>`).join("")||
+  `<tr><td colspan="4" class="empty">No shipments have been created.</td></tr>`;
+ await loadSupport();
+}
+
+const fieldIds=[
+ "sender_name","sender_email","sender_phone","sender_address",
+ "receiver_name","receiver_email","receiver_phone","receiver_address",
+ "origin","destination","current_location","shipment_description",
+ "status","estimated_delivery","departure_at","estimated_arrival_at",
+ "actual_departure_at","actual_arrival_at","package_weight",
+ "package_dimensions","package_count","shipping_method","shipment_cost"
+];
+
+function resetForm(){
+ $("shipmentForm").reset();
+ $("shipmentId").value="";
+ $("package_count").value=1;
+ $("formHeading").textContent="Create New Shipment";
+ $("saveShipment").textContent="Save Shipment";
+ $("formMessage").textContent="";
+}
+
+function editShipment(id){
+ const s=shipments.find(x=>x.id===id);
+ if(!s)return;
+ resetForm();
+ $("shipmentId").value=s.id;
+ fieldIds.forEach(key=>{
+  if($(key)){
+   let value=s[key]??"";
+   if(["departure_at","estimated_arrival_at","actual_departure_at","actual_arrival_at"].includes(key))
+    value=localInput(value);
+   $(key).value=value;
+  }
+ });
+ $("formHeading").textContent="Edit Shipment";
+ $("saveShipment").textContent="Save Changes";
+ $("update_location").value="";
+ $("update_description").value="";
+ $("event_time").value="";
+ showPage("create");
+}
+
+async function deleteShipment(id){
+ const s=shipments.find(x=>x.id===id);
+ if(!s||!confirm("Delete shipment "+s.tracking_number+"? This also deletes its tracking history."))return;
+ const {error}=await db.from("shipments").delete().eq("id",id);
+ if(error){toast("Delete failed: "+error.message);return;}
+ toast("Shipment deleted.");
+ await loadDashboard();
+}
+
+$("shipmentForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("saveShipment");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ const id=$("shipmentId").value;
+ const payload={};
+
+ fieldIds.forEach(key=>{
+  let value=$(key).value;
+  if(["departure_at","estimated_arrival_at","actual_departure_at","actual_arrival_at"].includes(key))
+   value=value?new Date(value).toISOString():null;
+  if(key==="package_count")value=parseInt(value||"1",10);
+  if(key==="shipment_cost")value=value===""?null:Number(value);
+  if(value==="")value=null;
+  payload[key]=value;
+ });
+
+ let result;
+ if(id){
+  payload.updated_at=new Date().toISOString();
+  result=await db.from("shipments").update(payload).eq("id",id).select().single();
+ }else{
+  result=await db.from("shipments").insert(payload).select().single();
+ }
+
+ if(result.error){
+  $("formMessage").textContent=result.error.message;
+  button.disabled=false;
+  button.textContent=id?"Save Changes":"Save Shipment";
+  return;
+ }
+
+ const saved=result.data;
+ const updateLocation=$("update_location").value.trim()||saved.current_location||saved.origin;
+ const updateDescription=$("update_description").value.trim()||
+  (id?"Shipment information updated.":"Shipment registered in the SkyRoute logistics system.");
+ const eventTime=$("event_time").value?
+  new Date($("event_time").value).toISOString():new Date().toISOString();
+
+ const historyResult=await db.from("shipment_updates").insert({
+  shipment_id:saved.id,
+  status:saved.status||"Shipment Registered",
+  location:updateLocation,
+  description:updateDescription,
+  event_time:eventTime
+ });
+
+ if(historyResult.error){
+  toast("Shipment saved, but history update failed: "+historyResult.error.message);
+ }else{
+  toast(id?"Shipment updated successfully.":"Shipment created successfully.");
+ }
+
+ if(!id){
+  alert("Your new SkyRoute tracking number is:\n\n"+saved.tracking_number+
+   "\n\nShare this number with your customer.");
+ }else{
+  alert("Shipment updated successfully.\n\nTracking number: "+saved.tracking_number);
+ }
+
+ resetForm();
+ button.disabled=false;
+ await loadDashboard();
+ showPage("shipments");
+});
+
+async function loadSupport(){
+ const {data,error}=await db.from("support_conversations")
+  .select("*").order("updated_at",{ascending:false});
+ if(error){toast("Support inbox: "+error.message);return;}
+ const conversations=data||[];
+ $("supportCount").textContent=conversations.filter(c=>c.status!=="closed").length;
+ $("supportRows").innerHTML=conversations.length?conversations.map(c=>`
+  <tr>
+   <td>${esc(c.customer_name)}</td>
+   <td>${esc(c.customer_email)}</td>
+   <td>${esc(c.tracking_number||"—")}</td>
+   <td>${badge(c.status||"open")}</td>
+   <td>${esc(dateText(c.created_at))}</td>
+   <td><button class="btn secondary" onclick="openConversation('${c.id}')">Open</button></td>
+  </tr>`).join(""):`<tr><td colspan="6" class="empty">No customer conversations yet.</td></tr>`;
+}
+
+async function openConversation(id){
+ currentConversation=id;
+ const {data:conversation,error}=await db.from("support_conversations")
+  .select("*").eq("id",id).single();
+ if(error){toast(error.message);return;}
+ $("conversationCard").classList.remove("hidden");
+ $("conversationTitle").textContent="Conversation with "+conversation.customer_name;
+ const {data:messages,error:messageError}=await db.from("support_messages")
+  .select("*").eq("conversation_id",id).order("created_at",{ascending:true});
+ if(messageError){toast(messageError.message);return;}
+ $("messageList").innerHTML=(messages||[]).map(m=>`
+  <div class="update-item">
+   <strong>${esc(m.sender_type==="admin"?"SkyRoute Support":"Customer")}</strong>
+   <div>${esc(m.message)}</div>
+   <div class="muted small">${esc(dateText(m.created_at))}</div>
+  </div>`).join("")||`<p class="muted">No messages yet.</p>`;
+ $("conversationCard").scrollIntoView({behavior:"smooth"});
+}
+
+$("replyForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentConversation)return;
+ const message=$("replyText").value.trim();
+ if(!message)return;
+ const {error}=await db.from("support_messages").insert({
+  conversation_id:currentConversation,
+  sender_type:"admin",
+  message
+ });
+ if(error){toast("Reply failed: "+error.message);return;}
+ await db.from("support_conversations")
+  .update({updated_at:new Date().toISOString(),status:"open"})
+  .eq("id",currentConversation);
+ $("replyText").value="";
+ await openConversation(currentConversation);
+ toast("Reply sent.");
+});
+
+$("closeConversation").onclick=async()=>{
+ if(!currentConversation)return;
+ const {error}=await db.from("support_conversations")
+  .update({status:"closed",updated_at:new Date().toISOString()})
+  .eq("id",currentConversation);
+ if(error){toast(error.message);return;}
+ $("conversationCard").classList.add("hidden");
+ currentConversation=null;
+ await loadSupport();
+ toast("Conversation closed.");
+};
+
+$("refreshSupport").onclick=loadSupport;
+
+checkAdmin();
 </script>
 </body>
 </html>
