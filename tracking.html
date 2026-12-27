@@ -3,399 +3,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track Shipment | TrackShipMe</title>
+<meta name="theme-color" content="#071b35">
+<meta name="description" content="Track your SkyRoute Logistics shipment in real time. View shipment status, delivery schedules and tracking history.">
+<title>Track Your Shipment | SkyRoute Logistics</title>
 
 <style>
+:root{
+ --navy:#071b35;
+ --blue:#1769ff;
+ --cyan:#20b8d5;
+ --bg:#f3f6fb;
+ --white:#fff;
+ --text:#172941;
+ --muted:#718096;
+ --border:#e3eaf3;
+ --green:#0b9b69;
+ --gold:#e6a32b;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f4f6f9;
-  color:#17263c;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6
 }
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
 
+/* HEADER */
 header{
-  background:#10223d;
-  color:white;
-  padding:20px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ background:var(--navy);
+ color:white;
+ position:relative;
+ overflow:hidden
+}
+header:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(circle at 85% 15%,#1769ff55,transparent 35%),
+ linear-gradient(120deg,transparent 40%,#ffffff08);
+ pointer-events:none
+}
+.nav{
+ min-height:78px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ position:relative;
+ z-index:2
+}
+.brand{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:.4px
+}
+.brand span{color:#51a5ff}
+.nav-right{display:flex;gap:20px;align-items:center}
+.nav-right a{font-size:13px;color:#d9e8ff}
+.nav-right a:hover{color:white}
+.header-hero{
+ padding:55px 0 75px;
+ position:relative;
+ z-index:1
+}
+.eyebrow{
+ color:#78c9ff;
+ font-size:12px;
+ letter-spacing:2px;
+ font-weight:800;
+ text-transform:uppercase
+}
+.header-hero h1{
+ font-size:clamp(32px,5vw,51px);
+ line-height:1.15;
+ margin:12px 0
+}
+.header-hero p{
+ color:#c4d4e9;
+ max-width:600px;
+ font-size:15px
+}
+.header-decoration{
+ position:absolute;
+ right:4%;
+ top:30px;
+ font-size:130px;
+ opacity:.08
 }
 
-.logo{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:-1px;
+/* TRACKING SEARCH */
+.search-section{margin-top:-35px;position:relative;z-index:3}
+.search-card{
+ background:white;
+ padding:25px;
+ border-radius:16px;
+ box-shadow:0 15px 45px #071b3515;
+ border:1px solid var(--border)
 }
-
-.logo span{color:#58a9ff}
-
-.header-right{
-  font-size:12px;
-  color:#c6d5e8;
+.search-card h2{font-size:18px;margin-bottom:6px}
+.search-card p{color:var(--muted);font-size:13px;margin-bottom:18px}
+.search-form{display:flex;gap:12px}
+.search-form input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ outline:none;
+ font-size:15px
 }
-
-.container{
-  max-width:1100px;
-  margin:35px auto;
-  padding:0 18px;
+.search-form input:focus{border-color:var(--blue)}
+.search-form button{
+ background:var(--blue);
+ border:0;
+ color:white;
+ border-radius:9px;
+ padding:0 28px;
+ font-weight:800
 }
+.search-form button:disabled{opacity:.6}
 
-.hero{
-  background:linear-gradient(120deg,#10223d,#214d7c);
-  color:white;
-  padding:35px;
-  border-radius:16px;
-  margin-bottom:24px;
-}
-
-.hero h1{
-  font-size:29px;
-  margin-bottom:8px;
-}
-
-.hero p{
-  color:#cbd9e9;
-  font-size:14px;
-}
-
-.search{
-  display:flex;
-  gap:10px;
-  margin-top:24px;
-}
-
-.search input{
-  flex:1;
-  min-width:0;
-  padding:16px;
-  border:0;
-  border-radius:8px;
-  font-size:14px;
-}
-
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.search button{
-  background:#59aaff;
-  color:#10223d;
-  padding:0 25px;
-}
-
-.card{
-  background:white;
-  border:1px solid #e8edf3;
-  border-radius:14px;
-  padding:25px;
-  margin-bottom:20px;
-  box-shadow:0 5px 20px rgba(20,40,70,.035);
-}
-
-.heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:20px;
-}
-
-.heading h2{
-  font-size:18px;
-}
-
-.muted{
-  font-size:12px;
-  color:#8794a6;
-}
-
-.status-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.label{
-  color:#8794a6;
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-.tracking-number{
-  font-size:20px;
-  font-weight:bold;
-  margin-top:5px;
-  overflow-wrap:anywhere;
-}
-
-.badge{
-  padding:9px 15px;
-  border-radius:30px;
-  background:#e5f4eb;
-  color:#18814d;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.route{
-  display:grid;
-  grid-template-columns:1fr 50px 1fr;
-  align-items:center;
-  margin-top:27px;
-  padding-top:23px;
-  border-top:1px solid #edf0f4;
-}
-
-.route small{
-  color:#8794a6;
-  font-size:11px;
-}
-
-.route strong{
-  display:block;
-  margin-top:6px;
-  font-size:15px;
-}
-
-.route-arrow{
-  text-align:center;
-  color:#3991df;
-  font-size:25px;
-}
-
-.timeline{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  position:relative;
-  margin-top:28px;
-}
-
-.timeline:before{
-  content:"";
-  position:absolute;
-  top:18px;
-  left:8%;
-  right:8%;
-  height:3px;
-  background:#e5ebf2;
-}
-
-.stage{
-  text-align:center;
-  position:relative;
-  z-index:1;
-}
-
-.circle{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  margin:0 auto 12px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#e9edf2;
-  color:#8794a6;
-  border:3px solid white;
-  font-size:15px;
-}
-
-.stage.completed .circle{
-  background:#dcf3e6;
-  color:#16834c;
-}
-
-.stage.current .circle{
-  background:#236bb4;
-  color:white;
-  box-shadow:0 0 0 5px #e5f1fc;
-}
-
-.stage p{
-  font-size:10px;
-  color:#8794a6;
-  line-height:1.4;
-}
-
-.stage.completed p,
-.stage.current p{
-  color:#17263c;
-  font-weight:bold;
-}
-
-.people{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-.person{
-  border:1px solid #e7edf3;
-  border-radius:12px;
-  overflow:hidden;
-}
-
-.person-head{
-  background:#f7f9fc;
-  padding:17px;
-  border-bottom:1px solid #e7edf3;
-}
-
-.person-head h3{
-  font-size:15px;
-}
-
-.person-head p{
-  color:#8794a6;
-  font-size:11px;
-  margin-top:4px;
-}
-
-.person-body{
-  padding:19px;
-}
-
-.info{
-  margin-bottom:17px;
-}
-
-.info:last-child{margin-bottom:0}
-
-.info small{
-  display:block;
-  color:#8794a6;
-  font-size:11px;
-  margin-bottom:4px;
-}
-
-.info strong{
-  display:block;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-
-.location-banner{
-  background:#f5f8fc;
-  padding:17px;
-  border-radius:10px;
-  margin-bottom:16px;
-}
-
-.location-banner small{
-  color:#8794a6;
-  font-size:11px;
-}
-
-.location-banner strong{
-  display:block;
-  margin-top:5px;
-  font-size:14px;
-}
-
-.map{
-  width:100%;
-  height:310px;
-  border:0;
-  border-radius:11px;
-  background:#edf2f7;
-}
-
-.note{
-  font-size:11px;
-  color:#8794a6;
-  margin-top:10px;
-}
-
-.details-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-
-.detail-box{
-  background:#f6f8fb;
-  border-radius:10px;
-  padding:17px;
-}
-
-.detail-box small{
-  color:#8794a6;
-  font-size:11px;
-}
-
-.detail-box strong{
-  display:block;
-  font-size:14px;
-  margin-top:6px;
-  overflow-wrap:anywhere;
-}
-
-.update-box{
-  border-left:3px solid #398ed6;
-  background:#f5f8fc;
-  padding:17px;
-  border-radius:0 9px 9px 0;
-}
-
-.update-box strong{
-  font-size:14px;
-}
-
-.update-box p{
-  color:#66778c;
-  font-size:13px;
-  margin-top:6px;
-}
-
-.refresh{
-  display:block;
-  margin:25px auto;
-  background:#142b49;
-  color:white;
-  padding:14px 25px;
-}
-
-#message{
-  padding:18px;
-  margin-bottom:18px;
-  border-radius:10px;
-  background:white;
-  text-align:center;
-  font-size:14px;
-}
-
-.error{color:#c0392b}
+/* GENERAL */
+main{padding:30px 0 65px}
 .hidden{display:none!important}
-
-footer{
-  text-align:center;
-  padding:30px 15px;
-  color:#8995a6;
-  font-size:11px;
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:23px;
+ margin-bottom:20px;
+ box-shadow:0 5px 18px #071b3505
+}
+.section-title{
+ font-size:18px;
+ margin-bottom:18px;
+ color:var(--navy)
+}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px
 }
 
+/* SHIPMENT OVERVIEW */
+.overview{
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ align-items:flex-start;
+ flex-wrap:wrap
+}
+.tracking-label{
+ font-size:11px;
+ color:var(--muted);
+ text-transform:uppercase;
+ letter-spacing:1px;
+ font-weight:800
+}
+.tracking-number{
+ font-size:23px;
+ font-weight:900;
+ color:var(--navy);
+ overflow-wrap:anywhere
+}
+.status{
+ display:inline-block;
+ padding:8px 14px;
+ border-radius:30px;
+ background:#e8f2ff;
+ color:var(--blue);
+ font-size:12px;
+ font-weight:800
+}
+.status.delivered{background:#e5f8ef;color:var(--green)}
+.status.hold{background:#fff3dc;color:#a36a00}
+.route{
+ display:grid;
+ grid-template-columns:1fr 55px 1fr;
+ align-items:center;
+ gap:12px;
+ margin-top:28px;
+ padding:23px;
+ border-radius:12px;
+ background:linear-gradient(110deg,#f0f5ff,#f5fbff)
+}
+.route-place:last-child{text-align:right}
+.route-place small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ text-transform:uppercase;
+ font-weight:800
+}
+.route-place strong{
+ display:block;
+ font-size:16px;
+ margin-top:5px;
+ overflow-wrap:anywhere
+}
+.route-icon{
+ text-align:center;
+ font-size:25px;
+ color:var(--blue)
+}
+.eta-box{
+ margin-top:16px;
+ background:var(--navy);
+ color:white;
+ padding:20px;
+ border-radius:12px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap
+}
+.eta-box small{color:#a9c6e8}
+.eta-box strong{display:block;font-size:19px}
+
+/* PROGRESS */
+.progress{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:8px;
+ margin-top:25px
+}
+.progress-step{text-align:center;position:relative}
+.progress-step:before{
+ content:"";
+ position:absolute;
+ top:14px;
+ left:-55%;
+ width:110%;
+ height:3px;
+ background:#e2eaf5;
+ z-index:0
+}
+.progress-step:first-child:before{display:none}
+.progress-dot{
+ width:30px;
+ height:30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:50%;
+ margin:auto;
+ background:#e8edf5;
+ color:#7d8ca0;
+ position:relative;
+ z-index:1;
+ font-size:12px;
+ font-weight:900
+}
+.progress-step.done .progress-dot{
+ background:var(--blue);
+ color:white
+}
+.progress-step small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:8px;
+ line-height:1.3
+}
+
+/* DETAIL ITEMS */
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px
+}
+.detail{
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ min-width:0
+}
+.detail small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ font-weight:800;
+ text-transform:uppercase;
+ margin-bottom:5px
+}
+.detail strong{
+ display:block;
+ font-size:14px;
+ overflow-wrap:anywhere
+}
+
+/* HISTORY */
+.history-item{
+ display:grid;
+ grid-template-columns:35px 1fr;
+ gap:12px;
+ padding-bottom:22px;
+ position:relative
+}
+.history-item:not(:last-child):after{
+ content:"";
+ position:absolute;
+ left:14px;
+ top:31px;
+ bottom:0;
+ width:2px;
+ background:#dce8f8
+}
+.history-icon{
+ width:30px;
+ height:30px;
+ border-radius:50%;
+ background:#e9f2ff;
+ color:var(--blue);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-weight:900;
+ position:relative;
+ z-index:1
+}
+.history-item strong{font-size:14px}
+.history-item p{font-size:13px;color:var(--muted);margin-top:3px}
+.history-item time{font-size:11px;color:#8a99ad}
+
+/* CONTACT */
+.contact-card{
+ padding:19px;
+ border:1px solid var(--border);
+ border-radius:11px
+}
+.contact-card h3{font-size:15px;margin-bottom:12px}
+.contact-card p{font-size:13px;margin:6px 0;overflow-wrap:anywhere}
+.contact-card span{color:var(--muted)}
+
+/* MAP */
+.map-frame{
+ width:100%;
+ height:300px;
+ border:0;
+ border-radius:11px;
+ background:#edf2f8
+}
+.map-placeholder{
+ background:#edf2f8;
+ padding:35px;
+ text-align:center;
+ border-radius:10px;
+ color:var(--muted)
+}
+
+/* STATES */
+.state{
+ text-align:center;
+ padding:45px 20px;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ margin-top:25px
+}
+.state-icon{font-size:40px;margin-bottom:12px}
+.state h2{margin-bottom:7px}
+.state p{color:var(--muted);font-size:14px}
+.loader{
+ width:32px;height:32px;
+ border:4px solid #dce7f5;
+ border-top-color:var(--blue);
+ border-radius:50%;
+ animation:spin .8s linear infinite;
+ margin:15px auto
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* FOOTER */
+footer{
+ background:var(--navy);
+ color:white;
+ padding:35px 0;
+ text-align:center
+}
+footer p{font-size:12px;color:#b4c5dc;margin-top:8px}
+footer strong{font-size:17px}
 @media(max-width:650px){
-  header{padding:19px}
-  .container{margin:22px auto}
-  .hero{padding:25px 19px}
-  .hero h1{font-size:24px}
-  .search{flex-direction:column}
-  .search button{padding:15px}
-  .card{padding:19px}
-  .people{grid-template-columns:1fr}
-  .timeline{grid-template-columns:repeat(3,1fr);row-gap:25px}
-  .timeline:before{display:none}
-  .stage p{font-size:10px}
-  .circle{width:35px;height:35px}
-  .details-grid{grid-template-columns:1fr}
-  .map{height:270px}
+ .nav{min-height:65px}
+ .brand{font-size:19px}
+ .nav-right{gap:10px}
+ .nav-right a{font-size:11px}
+ .header-hero{padding:42px 0 65px}
+ .search-card{padding:18px}
+ .search-form{flex-direction:column}
+ .search-form button{padding:14px}
+ .card{padding:17px}
+ .route{padding:16px;grid-template-columns:1fr 35px 1fr}
+ .route-place strong{font-size:13px}
+ .progress{grid-template-columns:repeat(3,1fr);row-gap:20px}
+ .progress-step:before{display:none}
+ .progress-step small{font-size:9px}
+ .detail-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .eta-box strong{font-size:16px}
 }
 </style>
 </head>
@@ -403,356 +414,401 @@ footer{
 <body>
 
 <header>
-  <div class="logo">Track<span>Ship</span>Me</div>
-  <div class="header-right">GLOBAL LOGISTICS</div>
+ <div class="container">
+  <nav class="nav">
+   <a href="index.html" class="brand">SKYROUTE<span> LOGISTICS</span></a>
+   <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="index.html#services">Our Services</a>
+    <a href="index.html#contact">Contact</a>
+   </div>
+  </nav>
+
+  <div class="header-hero">
+   <div class="eyebrow">Global Logistics • Worldwide Delivery</div>
+   <h1>Your Shipment.<br>Every Step, Connected.</h1>
+   <p>
+    Follow your shipment's journey with SkyRoute Logistics.
+    Access shipment progress, delivery schedules, package information
+    and the latest tracking updates.
+   </p>
+   <div class="header-decoration">✈</div>
+  </div>
+ </div>
 </header>
+
+<section class="search-section container">
+ <div class="search-card">
+  <h2>Track Your Shipment</h2>
+  <p>Enter your SkyRoute tracking number to view your shipment information.</p>
+  <form class="search-form" id="trackingForm">
+   <input id="trackingInput" placeholder="Example: LX-I7VLLNLB5S" required autocomplete="off">
+   <button id="trackButton" type="submit">TRACK SHIPMENT →</button>
+  </form>
+ </div>
+</section>
 
 <main class="container">
 
-<section class="hero">
-  <h1>Track your shipment</h1>
-  <p>Stay informed. Follow your shipment from dispatch to delivery.</p>
+ <div id="loading" class="state hidden">
+  <div class="loader"></div>
+  <h2>Locating Your Shipment</h2>
+  <p>Please wait while we retrieve your tracking information.</p>
+ </div>
 
-  <div class="search">
-    <input id="trackingInput" placeholder="Enter your tracking number">
-    <button onclick="trackShipment()">Track Shipment</button>
-  </div>
-</section>
+ <div id="notFound" class="state hidden">
+  <div class="state-icon">📦</div>
+  <h2>Shipment Not Found</h2>
+  <p>We couldn't find a shipment matching that tracking number.</p>
+  <p>Please check the number and try again.</p>
+ </div>
 
-<div id="message" class="hidden"></div>
+ <div id="errorState" class="state hidden">
+  <div class="state-icon">⚠️</div>
+  <h2>Unable to Retrieve Shipment</h2>
+  <p id="errorText">Please try again.</p>
+ </div>
 
-<div id="results" class="hidden">
+ <div id="results" class="hidden">
 
-<section class="card">
-  <div class="status-top">
+  <section class="card">
+   <div class="overview">
     <div>
-      <div class="label">SHIPMENT REFERENCE</div>
-      <div class="tracking-number" id="outTracking">—</div>
+     <div class="tracking-label">Tracking Number</div>
+     <div class="tracking-number" id="trackingNumber">—</div>
     </div>
-    <span class="badge" id="outStatus">In Transit</span>
-  </div>
+    <div id="statusBadge" class="status">—</div>
+   </div>
 
-  <div class="route">
+   <div class="route">
+    <div class="route-place">
+     <small>Origin</small>
+     <strong id="origin">—</strong>
+    </div>
+    <div class="route-icon">✈</div>
+    <div class="route-place">
+     <small>Destination</small>
+     <strong id="destination">—</strong>
+    </div>
+   </div>
+
+   <div class="eta-box">
     <div>
-      <small>ORIGIN</small>
-      <strong id="outOrigin">—</strong>
+     <small>Estimated Delivery</small>
+     <strong id="estimatedDelivery">To be confirmed</strong>
     </div>
-    <div class="route-arrow">→</div>
     <div>
-      <small>DESTINATION</small>
-      <strong id="outDestination">—</strong>
+     <small>Current Location</small>
+     <strong id="currentLocation">Awaiting update</strong>
     </div>
-  </div>
-</section>
+   </div>
 
-<section class="card">
-  <div class="heading">
-    <h2>Shipment Progress</h2>
-    <span class="muted">Delivery journey</span>
-  </div>
+   <h3 class="section-title" style="margin-top:25px">Shipment Progress</h3>
+   <div class="progress" id="progress"></div>
+  </section>
 
-  <div class="timeline">
-    <div class="stage">
-      <div class="circle">✓</div>
-      <p>Registered</p>
-    </div>
-    <div class="stage">
-      <div class="circle">▣</div>
-      <p>Picked Up</p>
-    </div>
-    <div class="stage">
-      <div class="circle">✈</div>
-      <p>In Transit</p>
-    </div>
-    <div class="stage">
-      <div class="circle">⌖</div>
-      <p>Arrived</p>
-    </div>
-    <div class="stage">
-      <div class="circle">➜</div>
-      <p>Out for Delivery</p>
-    </div>
-    <div class="stage">
-      <div class="circle">✓</div>
-      <p>Delivered</p>
-    </div>
-  </div>
-</section>
+  <section class="card">
+   <h2 class="section-title">Shipment Information</h2>
+   <div class="detail-grid" id="shipmentDetails"></div>
+  </section>
 
-<section class="card">
-  <div class="heading">
-    <h2>Shipment Parties</h2>
-    <span class="muted">Contact information</span>
-  </div>
+  <section class="card">
+   <h2 class="section-title">Departure & Arrival Schedule</h2>
+   <div class="detail-grid" id="scheduleDetails"></div>
+  </section>
 
-  <div class="people">
+  <section class="card">
+   <h2 class="section-title">Tracking History</h2>
+   <div id="history"></div>
+  </section>
 
-    <div class="person">
-      <div class="person-head">
-        <h3>📦 Sender</h3>
-        <p>Shipment origin information</p>
-      </div>
-      <div class="person-body">
-        <div class="info">
-          <small>Full Name</small>
-          <strong id="outSenderName">—</strong>
-        </div>
-        <div class="info">
-          <small>Email Address</small>
-          <strong id="outSenderEmail">—</strong>
-        </div>
-        <div class="info">
-          <small>Phone Number</small>
-          <strong id="outSenderPhone">—</strong>
-        </div>
-        <div class="info">
-          <small>Address</small>
-          <strong id="outSenderAddress">—</strong>
-        </div>
-      </div>
+  <section class="card">
+   <h2 class="section-title">Shipment Route Location</h2>
+   <p class="muted small" style="margin-bottom:15px">
+    Map reference based on the latest location recorded for this shipment.
+   </p>
+   <div id="mapContainer"></div>
+  </section>
+
+  <section class="card">
+   <h2 class="section-title">Sender & Receiver Information</h2>
+   <div class="grid">
+    <div class="contact-card">
+     <h3>Sender Information</h3>
+     <div id="senderDetails"></div>
     </div>
-
-    <div class="person">
-      <div class="person-head">
-        <h3>📍 Receiver</h3>
-        <p>Delivery destination information</p>
-      </div>
-      <div class="person-body">
-        <div class="info">
-          <small>Full Name</small>
-          <strong id="outReceiverName">—</strong>
-        </div>
-        <div class="info">
-          <small>Phone Number</small>
-          <strong id="outReceiverPhone">—</strong>
-        </div>
-        <div class="info">
-          <small>Address</small>
-          <strong id="outReceiverAddress">—</strong>
-        </div>
-      </div>
+    <div class="contact-card">
+     <h3>Receiver Information</h3>
+     <div id="receiverDetails"></div>
     </div>
+   </div>
+  </section>
 
-  </div>
-</section>
-
-<section class="card">
-  <div class="heading">
-    <h2>Current Shipment Location</h2>
-    <span class="muted">Location overview</span>
+  <div class="card">
+   <h2 class="section-title">Need Assistance?</h2>
+   <p class="muted small">
+    Our customer support team is available to assist with shipment enquiries.
+   </p>
+   <p style="margin-top:12px">
+    Email: <a href="mailto:skyroutexlogistics@gmail.com" style="color:#1769ff;font-weight:700">skyroutexlogistics@gmail.com</a>
+   </p>
   </div>
 
-  <div class="location-banner">
-    <small>LAST REPORTED LOCATION</small>
-    <strong id="outLocation">—</strong>
-  </div>
-
-  <iframe id="mapFrame" class="map"
-    loading="lazy"
-    title="Shipment location map">
-  </iframe>
-
-  <p class="note">
-    Map location is based on the latest location entered into the shipment record.
-    Automatic GPS tracking is not yet connected.
-  </p>
-</section>
-
-<section class="card">
-  <div class="heading">
-    <h2>Shipment Details</h2>
-  </div>
-
-  <div class="details-grid">
-    <div class="detail-box">
-      <small>PACKAGE DESCRIPTION</small>
-      <strong id="outDescription">—</strong>
-    </div>
-    <div class="detail-box">
-      <small>ESTIMATED DELIVERY</small>
-      <strong id="outEstimated">—</strong>
-    </div>
-  </div>
-</section>
-
-<section class="card">
-  <div class="heading">
-    <h2>Latest Shipment Update</h2>
-    <span class="muted">Current record</span>
-  </div>
-
-  <div class="update-box">
-    <strong id="updateTitle">Shipment information</strong>
-    <p id="updateText">Your shipment information will appear here.</p>
-  </div>
-</section>
-
-<button class="refresh" onclick="trackShipment()">
-  ↻ Refresh Shipment Information
-</button>
-
-</div>
+ </div>
 </main>
 
 <footer>
-  © 2026 TrackShipMe Logistics. All rights reserved.
-  <br>Reliable shipment information, wherever your delivery takes you.
+ <div class="container">
+  <strong>SKYROUTE LOGISTICS</strong>
+  <p>Connecting Businesses. Delivering Possibilities.</p>
+  <p>© <span id="year"></span> SkyRoute Logistics. All rights reserved.</p>
+ </div>
 </footer>
 
 <script>
-const SUPABASE_URL = "https://czmbsupkjtbpsunmqziq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gN-oDLVVyJ7VJAfF7ODnLg_-fa9zdao";
+const SUPABASE_URL="https://czmbsupkjtbpsunmqziq.supabase.co";
+const SUPABASE_KEY="sb_publishable_gN-oDLVVyJ7VJAfF7ODnLg_-fa9zdao";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function value(id,text){
-  $(id).textContent = text || "Not available";
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function showOnly(id){
+ ["loading","notFound","errorState","results"].forEach(x=>{
+  $(x).classList.add("hidden");
+ });
+ if(id)$(id).classList.remove("hidden");
 }
 
-function showMessage(text,error=false){
-  $("message").classList.remove("hidden");
-  $("message").className = error ? "error" : "";
-  $("message").textContent = text;
+function formatDate(value){
+ if(!value)return "Not available";
+ const d=new Date(value);
+ return isNaN(d)?"Not available":d.toLocaleString(undefined,{
+  year:"numeric",month:"short",day:"numeric",
+  hour:"2-digit",minute:"2-digit"
+ });
 }
 
-function updateProgress(status){
-  const s = String(status || "").toLowerCase();
+function formatDateOnly(value){
+ if(!value)return "To be confirmed";
+ const d=new Date(value);
+ return isNaN(d)?"To be confirmed":d.toLocaleDateString(undefined,{
+  year:"numeric",month:"long",day:"numeric"
+ });
+}
 
-  let stage = 0;
+async function rpc(name,body){
+ const response=await fetch(
+  SUPABASE_URL+"/rest/v1/rpc/"+name,
+  {
+   method:"POST",
+   headers:{
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer "+SUPABASE_KEY,
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify(body)
+  }
+ );
+ if(!response.ok){
+  const message=await response.text();
+  throw new Error(message||"Database request failed.");
+ }
+ return response.json();
+}
 
-  if(s.includes("pick")) stage = 1;
-  else if(s.includes("transit")) stage = 2;
-  else if(s.includes("arriv")) stage = 3;
-  else if(s.includes("out for delivery")) stage = 4;
-  else if(s.includes("deliver")) stage = 5;
+function detail(label,value){
+ return `<div class="detail">
+  <small>${esc(label)}</small>
+  <strong>${esc(value||"Not provided")}</strong>
+ </div>`;
+}
 
-  document.querySelectorAll(".stage").forEach((item,index)=>{
-    item.classList.remove("completed","current");
+function contact(label,value){
+ if(!value)return "";
+ return `<p><span>${esc(label)}:</span> ${esc(value)}</p>`;
+}
 
-    if(index < stage) item.classList.add("completed");
-    if(index === stage) item.classList.add("current");
+function getProgress(status){
+ const stages=[
+  "Shipment Registered",
+  "Processing",
+  "Picked Up",
+  "In Transit",
+  "Out for Delivery",
+  "Delivered"
+ ];
+ const s=(status||"").toLowerCase();
+ let index=0;
+
+ if(s.includes("deliver"))index=5;
+ else if(s.includes("out for delivery"))index=4;
+ else if(s.includes("transit")||s.includes("depart")||s.includes("arrived"))index=3;
+ else if(s.includes("picked"))index=2;
+ else if(s.includes("process"))index=1;
+
+ if(s.includes("hold")||s.includes("exception")||s.includes("cancel")){
+  return {stages,index,problem:true};
+ }
+ return {stages,index,problem:false};
+}
+
+function renderProgress(status){
+ const p=getProgress(status);
+ $("progress").innerHTML=p.stages.map((stage,i)=>`
+  <div class="progress-step ${i<=p.index?"done":""}">
+   <div class="progress-dot">${i<=p.index?"✓":i+1}</div>
+   <small>${esc(stage)}</small>
+  </div>
+ `).join("");
+}
+
+function renderHistory(history,shipment){
+ const entries=Array.isArray(history)?[...history]:[];
+
+ if(entries.length===0){
+  entries.push({
+   status:shipment.status||"Shipment Registered",
+   location:shipment.current_location||shipment.origin,
+   description:"Shipment tracking record created.",
+   event_time:shipment.created_at
   });
+ }
+
+ $("history").innerHTML=entries.map(item=>`
+  <div class="history-item">
+   <div class="history-icon">✓</div>
+   <div>
+    <strong>${esc(item.status||"Shipment Update")}</strong>
+    <p>${esc(item.description||"Shipment status updated.")}</p>
+    <p>📍 ${esc(item.location||"Location not provided")}</p>
+    <time>${esc(formatDate(item.event_time))}</time>
+   </div>
+  </div>
+ `).join("");
 }
 
-async function trackShipment(){
+function renderMap(location){
+ if(!location){
+  $("mapContainer").innerHTML=
+   '<div class="map-placeholder">Location information is not yet available.</div>';
+  return;
+ }
+ const url="https://www.google.com/maps?q="+encodeURIComponent(location)+"&output=embed";
+ $("mapContainer").innerHTML=
+  `<iframe class="map-frame" title="Shipment location map"
+  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+  src="${url}"></iframe>`;
+}
 
-  const number = $("trackingInput").value.trim();
+async function trackShipment(number){
+ showOnly("loading");
+ $("trackButton").disabled=true;
+ $("trackButton").textContent="SEARCHING...";
 
-  if(!number){
-    $("results").classList.add("hidden");
-    showMessage("Please enter your shipment tracking number.",true);
-    return;
+ try{
+  const result=await rpc("track_shipment",{
+   p_tracking_number:number
+  });
+
+  const shipment=Array.isArray(result)?result[0]:result;
+
+  if(!shipment||!shipment.tracking_number){
+   showOnly("notFound");
+   return;
   }
 
-  $("results").classList.add("hidden");
-  showMessage("Searching for your shipment...");
-
+  let extra={};
   try{
-
-    const response = await fetch(
-      SUPABASE_URL + "/rest/v1/rpc/track_shipment",
-      {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "apikey":SUPABASE_KEY,
-          "Authorization":"Bearer " + SUPABASE_KEY
-        },
-        body:JSON.stringify({
-          p_tracking_number:number
-        })
-      }
-    );
-
-    if(!response.ok){
-      throw new Error("Unable to retrieve shipment information.");
-    }
-
-    const data = await response.json();
-    const shipment = Array.isArray(data) ? data[0] : data;
-
-    if(!shipment){
-      throw new Error("Shipment not found. Please check your tracking number.");
-    }
-
-    $("message").classList.add("hidden");
-
-    value("outTracking",shipment.tracking_number);
-    value("outStatus",shipment.status);
-    value("outOrigin",shipment.origin);
-    value("outDestination",shipment.destination);
-
-    value("outSenderName",shipment.sender_name);
-    value("outSenderEmail",shipment.sender_email);
-    value("outSenderPhone",shipment.sender_phone);
-    value("outSenderAddress",shipment.sender_address);
-
-    value("outReceiverName",shipment.receiver_name);
-    value("outReceiverPhone",shipment.receiver_phone);
-    value("outReceiverAddress",shipment.receiver_address);
-
-    value("outLocation",shipment.current_location);
-    value("outDescription",shipment.shipment_description);
-    value("outEstimated",shipment.estimated_delivery);
-
-    const status = String(shipment.status || "Unknown");
-    const badge = $("outStatus");
-
-    badge.textContent = status;
-
-    if(status.toLowerCase().includes("deliver")){
-      badge.style.background = "#dcf3e6";
-      badge.style.color = "#16834c";
-    }else{
-      badge.style.background = "#e4f0ff";
-      badge.style.color = "#2469ae";
-    }
-
-    updateProgress(status);
-
-    $("updateTitle").textContent = status;
-    $("updateText").textContent =
-      shipment.current_location
-      ? "Latest reported shipment location: " + shipment.current_location
-      : "The latest shipment status is " + status + ".";
-
-    const mapLocation =
-      shipment.current_location ||
-      shipment.origin ||
-      shipment.destination;
-
-    $("mapFrame").src =
-      "https://maps.google.com/maps?q=" +
-      encodeURIComponent(mapLocation || "World") +
-      "&output=embed";
-
-    $("results").classList.remove("hidden");
-
-    $("results").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-
+   const details=await rpc("track_shipment_details",{
+    p_tracking_number:number
+   });
+   extra=details||{};
   }catch(error){
-    showMessage(error.message || "Something went wrong. Please try again.",true);
+   console.error("Shipment extra details:",error);
   }
+
+  renderShipment(shipment,extra);
+  showOnly("results");
+
+ }catch(error){
+  console.error(error);
+  $("errorText").textContent=
+   "We could not connect to the tracking service. Please try again. "+error.message;
+  showOnly("errorState");
+ }finally{
+  $("trackButton").disabled=false;
+  $("trackButton").textContent="TRACK SHIPMENT →";
+ }
 }
 
-$("trackingInput").addEventListener("keydown",event=>{
-  if(event.key === "Enter") trackShipment();
+function renderShipment(s,x){
+ $("trackingNumber").textContent=s.tracking_number||"—";
+ $("origin").textContent=s.origin||"Not available";
+ $("destination").textContent=s.destination||"Not available";
+ $("currentLocation").textContent=s.current_location||"Not available";
+ $("estimatedDelivery").textContent=
+  formatDateOnly(s.estimated_delivery);
+
+ const status=s.status||"Shipment Registered";
+ $("statusBadge").textContent=status;
+ $("statusBadge").className="status";
+
+ if(status.toLowerCase().includes("deliver"))
+  $("statusBadge").classList.add("delivered");
+ else if(/hold|exception|cancel/i.test(status))
+  $("statusBadge").classList.add("hold");
+
+ renderProgress(status);
+
+ $("shipmentDetails").innerHTML=[
+  detail("Shipment Description",s.shipment_description),
+  detail("Shipping Method",x.shipping_method),
+  detail("Package Weight",x.package_weight),
+  detail("Package Dimensions",x.package_dimensions),
+  detail("Number of Packages",x.package_count),
+  detail("Tracking Reference",s.tracking_number)
+ ].join("");
+
+ $("scheduleDetails").innerHTML=[
+  detail("Scheduled Departure",formatDate(x.departure_at)),
+  detail("Estimated Arrival",formatDate(x.estimated_arrival_at)),
+  detail("Actual Departure",formatDate(x.actual_departure_at)),
+  detail("Actual Arrival",formatDate(x.actual_arrival_at))
+ ].join("");
+
+ $("senderDetails").innerHTML=
+  contact("Name",s.sender_name)+
+  contact("Email",s.sender_email)+
+  contact("Phone",s.sender_phone)+
+  contact("Address",s.sender_address);
+
+ $("receiverDetails").innerHTML=
+  contact("Name",s.receiver_name)+
+  contact("Phone",s.receiver_phone)+
+  contact("Address",s.receiver_address);
+
+ renderHistory(x.history,s);
+ renderMap(s.current_location||s.origin);
+}
+
+$("trackingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const number=$("trackingInput").value.trim().toUpperCase();
+ if(!number)return;
+ trackShipment(number);
 });
+
+$("year").textContent=new Date().getFullYear();
+
+const initialNumber=new URLSearchParams(location.search).get("number");
+if(initialNumber){
+ $("trackingInput").value=initialNumber;
+ trackShipment(initialNumber.toUpperCase());
+}
 </script>
-<!-- Smartsupp Live Chat script -->
-<script type="text/javascript">
-var _smartsupp = _smartsupp || {};
-_smartsupp.key = '7e12a5961cbc9b679291d2d4d7a3d47151fd5480';
-window.smartsupp||(function(d) {
-  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-  c.type='text/javascript';c.charset='utf-8';c.async=true;
-  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-})(document);
-</script>
-<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
 </body>
 </html>
