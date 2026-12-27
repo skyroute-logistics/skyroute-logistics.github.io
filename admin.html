@@ -2,321 +2,418 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkyRoute | Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyRoute | Admin Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
+:root {
+  --navy:#08172e;
+  --blue:#1769ff;
+  --bg:#f3f6fb;
+  --white:#fff;
+  --text:#17243a;
+  --muted:#8190a5;
+  --border:#e8edf4;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#18263d}
-button,input,textarea{font:inherit}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:#101d35;color:white;padding:25px 17px}
-.logo{font-size:23px;font-weight:bold;margin:8px 5px 4px}
-.logo span{color:#48a4ff}
-.tag{font-size:11px;color:#9eacc2;margin:0 5px 35px}
-.navtitle{font-size:10px;color:#8494ad;margin:25px 10px 10px;text-transform:uppercase;letter-spacing:1.5px}
-.nav{display:block;padding:13px 12px;margin:5px 0;border-radius:8px;color:#cbd5e4;font-size:14px}
-.nav.active{background:#1d3d68;color:white}
-.main{margin-left:245px;padding:28px;max-width:1500px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.top h1{margin:0;font-size:25px}
-.top p{color:#77849a;font-size:13px;margin:7px 0}
-.badge{background:#e3f7ed;color:#168453;padding:9px 13px;border-radius:20px;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
-.card{background:white;border:1px solid #e8edf4;border-radius:13px;padding:20px;box-shadow:0 3px 15px #14243a08}
-.statlabel{font-size:12px;color:#78869a}
-.statnumber{font-size:29px;font-weight:bold;margin-top:12px}
-.statnote{font-size:11px;color:#8491a4;margin-top:6px}
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:17px}
-.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.cardhead h3{font-size:16px;margin:0}
-.search{width:100%;padding:12px;border:1px solid #e1e7ef;border-radius:8px;margin-bottom:12px}
-#conversations{max-height:540px;overflow:auto}
-.conversation{width:100%;text-align:left;background:white;border:1px solid #edf0f5;border-radius:9px;padding:13px;margin-bottom:8px;cursor:pointer;color:#18263d}
-.conversation.selected{border-color:#2783e8;background:#f0f7ff}
-.conversation strong{display:block;font-size:13px;margin-bottom:6px}
-.conversation small{color:#8290a3;font-size:11px}
-#messages{height:370px;overflow:auto;background:#f5f7fb;padding:14px;border-radius:9px}
-.message{background:white;padding:12px;border-radius:10px;margin:9px 0;max-width:85%;font-size:13px;overflow-wrap:anywhere}
-.message.admin{background:#dcecff;margin-left:auto}
-.message small{display:block;color:#8390a2;font-size:10px;margin-top:7px}
-textarea{width:100%;padding:13px;border:1px solid #e0e6ef;border-radius:9px;resize:vertical;margin-top:12px}
-.primary{background:#176fe0;color:white;border:0;padding:12px 19px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:9px}
-.secondary{background:#edf3fa;color:#30445e;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-#login{max-width:420px;margin:100px auto}
-#login input{width:100%;padding:13px;margin:8px 0;border:1px solid #dce3ed;border-radius:8px}
-#login button{width:100%}
-#app{display:none}
-.empty{color:#8794a7;font-size:13px;padding:15px 0}
-@media(max-width:850px){
-.sidebar{position:relative;width:100%;height:auto;padding:17px}
-.sidebar .navtitle,.sidebar .nav{display:none}
-.tag{margin-bottom:0}
-.main{margin:0;padding:16px}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+button,input{font:inherit}
+button{cursor:pointer}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#07152c,#123c70)}
+.login-box{background:white;width:100%;max-width:410px;padding:35px;border-radius:20px;box-shadow:0 20px 70px #0004}
+.logo{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+.logo span{color:var(--blue)}
+.login-box p{color:var(--muted);font-size:14px;line-height:1.6}
+.login-box input{width:100%;padding:14px;margin:8px 0;border:1px solid var(--border);border-radius:9px;outline:none}
+.login-box input:focus{border-color:var(--blue)}
+.primary{background:var(--blue);color:white;border:0;padding:14px 18px;border-radius:9px;font-weight:bold}
+.login-box .primary{width:100%;margin-top:12px}
+.error{color:#d33;font-size:13px;margin-top:12px}
+#app{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:var(--navy);color:white;padding:25px 18px;z-index:5}
+.brand{font-size:23px;font-weight:800;padding:5px 10px 35px}
+.brand span{color:#4d94ff}
+.nav-label{font-size:10px;color:#8194b0;letter-spacing:2px;padding:15px 12px}
+.nav-item{padding:14px 13px;border-radius:9px;margin:5px 0;color:#bdc9da;font-size:14px}
+.nav-item.active{background:#173967;color:white}
+.nav-item .icon{display:inline-block;width:30px}
+.sidebar-bottom{position:absolute;bottom:25px;left:18px;right:18px}
+.sidebar-bottom button{width:100%;padding:13px;background:#172d4b;color:white;border:0;border-radius:9px}
+.main{margin-left:245px;padding:28px 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.topbar h1{font-size:25px;margin:0}
+.topbar p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.admin-badge{background:white;padding:12px 16px;border-radius:10px;font-size:12px;color:#52647c}
+.welcome{background:linear-gradient(110deg,#102c50,#1769ff);color:white;border-radius:17px;padding:27px;margin-bottom:25px}
+.welcome h2{margin:0 0 8px;font-size:22px}
+.welcome p{margin:0;color:#d6e6ff;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:20px}
+.stat small{color:var(--muted);font-size:12px}
+.stat h2{font-size:27px;margin:13px 0 5px}
+.stat .symbol{font-size:22px;color:var(--blue)}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:22px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.panel-head h3{margin:0;font-size:17px}
+.search{width:100%;max-width:330px;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none}
+.inbox-layout{display:grid;grid-template-columns:320px 1fr;min-height:440px}
+.conversation-list{border-right:1px solid var(--border);padding-right:15px}
+.conversation{padding:15px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
+.conversation.selected{border-color:var(--blue);background:#f1f6ff}
+.conversation strong{font-size:13px}
+.conversation p{font-size:12px;color:var(--muted);margin:7px 0}
+.status{font-size:10px;padding:5px 8px;border-radius:20px;background:#e8f8ef;color:#16834a}
+.chat{padding-left:20px;display:flex;flex-direction:column;min-width:0}
+.chat-title{border-bottom:1px solid var(--border);padding:0 0 15px}
+.chat-title h3{font-size:15px;margin:0 0 6px}
+.chat-title p{font-size:12px;color:var(--muted);margin:0}
+.messages{flex:1;min-height:250px;max-height:380px;overflow-y:auto;padding:15px 0}
+.message{padding:12px 14px;border-radius:12px;margin:9px 0;max-width:85%;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.message.customer{background:#f0f3f8}
+.message.admin{background:#1769ff;color:white;margin-left:auto}
+.message small{display:block;font-size:10px;opacity:.7;margin-top:6px}
+.reply{display:flex;gap:8px;margin-top:12px}
+.reply input{flex:1;min-width:0;padding:13px;border:1px solid var(--border);border-radius:9px}
+.reply button{border:0;background:var(--blue);color:white;border-radius:9px;padding:0 18px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:50px 10px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:950px){
+.sidebar{width:70px;padding:20px 9px}
+.brand{font-size:0;padding:5px 5px 35px}
+.brand:after{content:"S";font-size:24px;color:#4d94ff}
+.nav-label{display:none}
+.nav-item{font-size:0;text-align:center;padding:14px 5px}
+.nav-item .icon{font-size:19px;width:auto}
+.sidebar-bottom{left:8px;right:8px}
+.sidebar-bottom button{font-size:0}
+.sidebar-bottom button:after{content:"↪";font-size:20px}
+.main{margin-left:70px;padding:22px 16px}
 .stats{grid-template-columns:repeat(2,1fr)}
-.layout{grid-template-columns:1fr}
-#conversations{max-height:300px}
-.top{align-items:flex-start;gap:10px}
+}
+@media(max-width:600px){
+.topbar{align-items:flex-start;flex-direction:column}
+.inbox-layout{grid-template-columns:1fr}
+.conversation-list{border-right:0;border-bottom:1px solid var(--border);padding:0 0 15px}
+.chat{padding:20px 0 0}
+.panel{padding:15px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat h2{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 
-<aside class="sidebar">
-<div class="logo">SKYROUTE<span>.</span></div>
-<div class="tag">LOGISTICS MANAGEMENT SYSTEM</div>
-<div class="navtitle">Workspace</div>
-<div class="nav active">▦ &nbsp; Overview</div>
-<div class="nav">▣ &nbsp; Shipments</div>
-<div class="nav">✉ &nbsp; Customer Support</div>
-<div class="navtitle">Management</div>
-<div class="nav">◉ &nbsp; Notifications</div>
-<div class="nav">⚙ &nbsp; Settings</div>
-</aside>
-
-<main class="main">
-
-<section id="login" class="card">
-<h2>Administrator Login</h2>
-<p>Sign in to access your private dashboard.</p>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-<button class="primary" onclick="login()">Sign In</button>
-<p id="loginError"></p>
-</section>
-
-<section id="app">
-<div class="top">
-<div>
-<h1>Dashboard Overview</h1>
-<p>Welcome to your SkyRoute operations centre.</p>
-</div>
-<div class="badge">● Admin access</div>
+<div class="login-wrap" id="loginScreen">
+  <div class="login-box">
+    <div class="logo">SKYROUTE<span>.</span></div>
+    <p>Log in to your secure logistics control center.</p>
+    <input id="email" type="email" placeholder="Administrator email">
+    <input id="password" type="password" placeholder="Password">
+    <button class="primary" id="loginButton" onclick="login()">Sign in securely</button>
+    <div class="error" id="loginError"></div>
+  </div>
 </div>
 
-<div class="stats">
-<div class="card">
-<div class="statlabel">Total Conversations</div>
-<div class="statnumber" id="total">0</div>
-<div class="statnote">All customer conversations</div>
-</div>
-<div class="card">
-<div class="statlabel">Open Conversations</div>
-<div class="statnumber" id="open">0</div>
-<div class="statnote">Awaiting support</div>
-</div>
-<div class="card">
-<div class="statlabel">Closed Conversations</div>
-<div class="statnumber" id="closed">0</div>
-<div class="statnote">Completed support cases</div>
-</div>
-<div class="card">
-<div class="statlabel">Support Status</div>
-<div class="statnumber" style="font-size:22px;color:#168453">Active</div>
-<div class="statnote">Administrator account verified</div>
-</div>
-</div>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">SKYROUTE<span>.</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <div class="nav-item active"><span class="icon">▦</span>Overview</div>
+    <div class="nav-item"><span class="icon">📦</span>Shipments</div>
+    <div class="nav-item"><span class="icon">✉</span>Customer Support</div>
+    <div class="nav-item"><span class="icon">📍</span>Tracking</div>
+    <div class="nav-label">MANAGEMENT</div>
+    <div class="nav-item"><span class="icon">⚙</span>Settings</div>
+    <div class="sidebar-bottom">
+      <button onclick="logout()">Sign out</button>
+    </div>
+  </aside>
 
-<div class="layout">
-<div class="card">
-<div class="cardhead">
-<h3>Customer Inbox</h3>
-<button class="secondary" onclick="loadConversations()">↻</button>
-</div>
-<input class="search" id="search" placeholder="Search customer or tracking number..." oninput="filterConversations()">
-<div id="conversations">Loading conversations...</div>
-</div>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Control Center</h1>
+        <p>Welcome back. Here's your operations overview.</p>
+      </div>
+      <div class="admin-badge">● Administrator access</div>
+    </div>
 
-<div class="card">
-<div class="cardhead">
-<h3 id="chatTitle">Customer Support</h3>
-<span class="badge">Private inbox</span>
-</div>
-<div id="messages">
-<div class="empty">Select a customer conversation to view messages.</div>
-</div>
-<textarea id="reply" rows="3" placeholder="Write your reply..." disabled></textarea>
-<button class="primary" id="sendButton" onclick="sendReply()" disabled>Send Reply</button>
-<p id="replyStatus" class="statnote"></p>
-</div>
-</div>
+    <section class="welcome">
+      <h2>Welcome to SkyRoute Logistics</h2>
+      <p>Your central workspace for shipment operations and customer communication.</p>
+    </section>
 
-<div style="text-align:right;margin-top:20px">
-<button class="secondary" onclick="logout()">Sign Out</button>
+    <section class="stats">
+      <div class="stat"><span class="symbol">▣</span><br><small>Total conversations</small><h2 id="totalCount">0</h2></div>
+      <div class="stat"><span class="symbol">✉</span><br><small>Open conversations</small><h2 id="openCount">0</h2></div>
+      <div class="stat"><span class="symbol">✓</span><br><small>Closed conversations</small><h2 id="closedCount">0</h2></div>
+      <div class="stat"><span class="symbol">◷</span><br><small>Last refreshed</small><h2 style="font-size:16px" id="lastRefresh">—</h2></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Customer Support Inbox</h3>
+        <button class="primary" onclick="loadConversations()">↻ Refresh</button>
+      </div>
+      <div class="inbox-layout">
+        <div class="conversation-list">
+          <input class="search" id="searchBox" placeholder="Search customer or tracking number..." oninput="renderConversations()">
+          <div id="conversationList" style="margin-top:15px">
+            <div class="empty">Loading conversations...</div>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="chat-title">
+            <h3 id="chatName">Select a conversation</h3>
+            <p id="chatDetails">Customer messages will appear here.</p>
+          </div>
+          <div class="messages" id="messages">
+            <div class="empty">Choose a conversation to view messages.</div>
+          </div>
+          <div class="reply">
+            <input id="replyText" placeholder="Write your reply..." disabled>
+            <button id="sendButton" onclick="sendReply()" disabled>Send</button>
+          </div>
+          <div class="notice" id="chatNotice">Text replies are available in this dashboard.</div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
-</section>
-</main>
 
 <script>
-const URL="https://czmbsupkjtbpsunmqziq.supabase.co";
-const KEY="sb_publishable_gN-oDLVVyJ7VJAfF7ODnLg_-fa9zdao";
-const db=window.supabase.createClient(URL,KEY);
+const SUPABASE_URL = "https://czmbsupkjtbpsunmqziq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gN-oDLVVyJ7VJAfF7ODnLg_-fa9zdao";
 
-let conversations=[];
-let current=null;
+let db;
+let conversations = [];
+let selectedConversation = null;
+let currentUser = null;
 
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const error=document.getElementById("loginError");
+function showError(message) {
+  document.getElementById("loginError").textContent = message;
+}
 
- if(!email||!password){
-  error.textContent="Please enter your email and password.";
-  return;
- }
+async function login() {
+  const button = document.getElementById("loginButton");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
- error.textContent="Connecting to Supabase...";
+  showError("");
 
- try{
-  const result=await Promise.race([
-   db.auth.signInWithPassword({email,password}),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error("Connection timed out. Please try again.")),15000))
-  ]);
-
-  if(result.error){
-   error.textContent="Login failed: "+result.error.message;
-   return;
+  if (!window.supabase) {
+    showError("The login service did not load. Check your internet connection and refresh.");
+    return;
   }
 
-  error.textContent="Login successful. Verifying admin access...";
-  await checkAdmin();
+  if (!email || !password) {
+    showError("Please enter your email and password.");
+    return;
+  }
 
- }catch(e){
-  error.textContent="Error: "+e.message;
- }
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  try {
+    const result = await Promise.race([
+      db.auth.signInWithPassword({email, password}),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Login timed out. Please refresh and try again.")), 15000)
+      )
+    ]);
+
+    if (result.error) throw result.error;
+
+    currentUser = result.data.user;
+
+    const adminCheck = await db
+      .from("support_admins")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (adminCheck.error) throw adminCheck.error;
+
+    if (!adminCheck.data) {
+      await db.auth.signOut();
+      throw new Error("This account is not registered as a SkyRoute administrator.");
+    }
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    await loadConversations();
+
+  } catch (error) {
+    showError(error.message || "Unable to sign in. Please try again.");
+    button.disabled = false;
+    button.textContent = "Sign in securely";
+  }
 }
 
-async function checkAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user)return;
- const result=await db.from("support_admins")
- .select("user_id").eq("user_id",user.id).maybeSingle();
- if(result.error||!result.data){
+async function logout() {
   await db.auth.signOut();
-  document.getElementById("loginError").textContent="Admin access not verified.";
-  return;
- }
- document.getElementById("login").style.display="none";
- document.getElementById("app").style.display="block";
- loadConversations();
-}
- const {data:{user}}=await db.auth.getUser();
- if(!user)return;
- const result=await db.from("support_admins")
- .select("user_id").eq("user_id",user.id).maybeSingle();
- if(result.error||!result.data){
-  await db.auth.signOut();
-  document.getElementById("loginError").textContent="Admin access not verified.";
-  return;
- }
- document.getElementById("login").style.display="none";
- document.getElementById("app").style.display="block";
- loadConversations();
+  location.reload();
 }
 
-async function logout(){
- await db.auth.signOut();
- current=null;
- document.getElementById("app").style.display="none";
- document.getElementById("login").style.display="block";
+async function loadConversations() {
+  const list = document.getElementById("conversationList");
+  list.innerHTML = '<div class="empty">Loading conversations...</div>';
+
+  const {data, error} = await db
+    .from("support_conversations")
+    .select("*")
+    .order("updated_at", {ascending:false});
+
+  if (error) {
+    list.innerHTML = '<div class="empty">Unable to load conversations. Check your database permissions.</div>';
+    return;
+  }
+
+  conversations = data || [];
+
+  document.getElementById("totalCount").textContent = conversations.length;
+  document.getElementById("openCount").textContent =
+    conversations.filter(c => c.status === "open").length;
+  document.getElementById("closedCount").textContent =
+    conversations.filter(c => c.status === "closed").length;
+  document.getElementById("lastRefresh").textContent =
+    new Date().toLocaleTimeString();
+
+  renderConversations();
 }
 
-async function loadConversations(){
- const box=document.getElementById("conversations");
- box.textContent="Loading...";
- const {data,error}=await db.from("support_conversations")
- .select("*").order("updated_at",{ascending:false});
- if(error){box.textContent=error.message;return;}
- conversations=data||[];
- document.getElementById("total").textContent=conversations.length;
- document.getElementById("open").textContent=conversations.filter(c=>c.status==="open").length;
- document.getElementById("closed").textContent=conversations.filter(c=>c.status==="closed").length;
- filterConversations();
+function renderConversations() {
+  const list = document.getElementById("conversationList");
+  const search = document.getElementById("searchBox").value.toLowerCase();
+
+  const filtered = conversations.filter(c =>
+    (c.customer_name || "").toLowerCase().includes(search) ||
+    (c.customer_email || "").toLowerCase().includes(search) ||
+    (c.tracking_number || "").toLowerCase().includes(search)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">No conversations found.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(c => `
+    <div class="conversation ${selectedConversation === c.id ? "selected" : ""}"
+         onclick="selectConversation('${c.id}')">
+      <strong>${escapeHTML(c.customer_name || "Customer")}</strong>
+      <p>${escapeHTML(c.customer_email || "")}</p>
+      <p>Tracking: ${escapeHTML(c.tracking_number || "Not provided")}</p>
+      <span class="status">${escapeHTML(c.status || "open")}</span>
+    </div>
+  `).join("");
 }
 
-function filterConversations(){
- const term=document.getElementById("search").value.toLowerCase();
- const box=document.getElementById("conversations");
- box.innerHTML="";
- const filtered=conversations.filter(c=>
-  (c.customer_name||"").toLowerCase().includes(term)||
-  (c.tracking_number||"").toLowerCase().includes(term)||
-  (c.customer_email||"").toLowerCase().includes(term)
- );
- if(!filtered.length){box.innerHTML='<div class="empty">No conversations found.</div>';return;}
- filtered.forEach(c=>{
-  const b=document.createElement("button");
-  b.className="conversation"+(current&&current.id===c.id?" selected":"");
-  const name=document.createElement("strong");
-  name.textContent=c.customer_name;
-  const info=document.createElement("small");
-  info.textContent=(c.tracking_number||"No tracking number")+" · "+c.status;
-  b.append(name,info);
-  b.onclick=()=>openConversation(c);
-  box.appendChild(b);
- });
-}
+async function selectConversation(id) {
+  selectedConversation = id;
+  const conversation = conversations.find(c => c.id === id);
+  if (!conversation) return;
 
-async function openConversation(c){
- current=c;
- document.getElementById("chatTitle").textContent=c.customer_name;
- document.getElementById("reply").disabled=false;
- document.getElementById("sendButton").disabled=false;
- filterConversations();
- await loadMessages();
-}
+  document.getElementById("chatName").textContent = conversation.customer_name || "Customer";
+  document.getElementById("chatDetails").textContent =
+    (conversation.customer_email || "") + " • " +
+    (conversation.tracking_number || "No tracking number");
 
-async function loadMessages(){
- const box=document.getElementById("messages");
- box.textContent="Loading messages...";
- const {data,error}=await db.from("support_messages")
- .select("*").eq("conversation_id",current.id)
- .order("created_at",{ascending:true});
- box.innerHTML="";
- if(error){box.textContent=error.message;return;}
- if(!data||!data.length){
-  box.innerHTML='<div class="empty">No messages in this conversation yet.</div>';
-  return;
- }
- data.forEach(m=>{
-  const item=document.createElement("div");
-  item.className="message "+(m.sender_type==="admin"?"admin":"");
-  const content=document.createElement("div");
-  content.textContent=m.message||"Attachment";
-  const date=document.createElement("small");
-  date.textContent=m.sender_type+" · "+new Date(m.created_at).toLocaleString();
-  item.append(content,date);
-  box.appendChild(item);
- });
- box.scrollTop=box.scrollHeight;
-}
+  document.getElementById("replyText").disabled = false;
+  document.getElementById("sendButton").disabled = false;
 
-async function sendReply(){
- if(!current)return;
- const input=document.getElementById("reply");
- const message=input.value.trim();
- if(!message)return;
- const button=document.getElementById("sendButton");
- const status=document.getElementById("replyStatus");
- button.disabled=true;
- status.textContent="Sending...";
- const {error}=await db.from("support_messages").insert({
-  conversation_id:current.id,
-  sender_type:"admin",
-  message
- });
- if(error){status.textContent="Could not send: "+error.message;}
- else{
-  input.value="";
-  status.textContent="Reply sent.";
+  renderConversations();
   await loadMessages();
- }
- button.disabled=false;
 }
 
-db.auth.getSession().then(({data})=>{
- if(data.session)checkAdmin();
+async function loadMessages() {
+  const box = document.getElementById("messages");
+  box.innerHTML = '<div class="empty">Loading messages...</div>';
+
+  const {data, error} = await db
+    .from("support_messages")
+    .select("*")
+    .eq("conversation_id", selectedConversation)
+    .order("created_at", {ascending:true});
+
+  if (error) {
+    box.innerHTML = '<div class="empty">Unable to load messages.</div>';
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.innerHTML = '<div class="empty">No messages in this conversation yet.</div>';
+    return;
+  }
+
+  box.innerHTML = data.map(m => `
+    <div class="message ${m.sender_type === "admin" ? "admin" : "customer"}">
+      ${escapeHTML(m.message || "Attachment")}
+      <small>${m.sender_type === "admin" ? "SkyRoute Support" : "Customer"} • ${new Date(m.created_at).toLocaleString()}</small>
+    </div>
+  `).join("");
+
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendReply() {
+  const input = document.getElementById("replyText");
+  const button = document.getElementById("sendButton");
+  const message = input.value.trim();
+
+  if (!selectedConversation || !message) return;
+
+  button.disabled = true;
+  button.textContent = "...";
+
+  const {error} = await db.from("support_messages").insert({
+    conversation_id: selectedConversation,
+    sender_type: "admin",
+    message: message
+  });
+
+  button.disabled = false;
+  button.textContent = "Send";
+
+  if (error) {
+    document.getElementById("chatNotice").textContent =
+      "Reply failed: " + error.message;
+    return;
+  }
+
+  input.value = "";
+  document.getElementById("chatNotice").textContent = "Reply sent.";
+  await loadMessages();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.supabase) {
+    showError("Login service unavailable. Refresh the page.");
+    return;
+  }
+
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  document.getElementById("password").addEventListener("keydown", event => {
+    if (event.key === "Enter") login();
+  });
+
+  db.auth.getSession().then(async ({data}) => {
+    if (data.session) {
+      document.getElementById("email").value = data.session.user.email || "";
+    }
+  });
 });
 </script>
 </body>
