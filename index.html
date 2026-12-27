@@ -24,6 +24,7 @@
 --muted:#718198;
 --border:#e5ebf3;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:'DM Sans',sans-serif;color:var(--text);background:white}
@@ -31,8 +32,10 @@ a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1200px,92%);margin:auto}
+
 .topbar{background:#041327;color:#c5d3e5;padding:10px 0;font-size:12px}
 .top-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
 header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
 .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-family:Manrope,sans-serif;font-size:25px;font-weight:800;letter-spacing:-1.3px;color:var(--navy)}
@@ -42,6 +45,7 @@ header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px soli
 .nav-links a:hover{color:var(--blue)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .language{border:1px solid var(--border);background:white;border-radius:8px;padding:11px;font-size:12px;max-width:145px}
+
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:7px;padding:14px 20px;font-weight:700;font-size:13px;transition:.25s}
 .btn-blue{background:var(--blue);color:white}
 .btn-blue:hover{background:#0754d9;transform:translateY(-2px)}
@@ -49,6 +53,7 @@ header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px soli
 .btn-outline{border:1px solid #ffffff80;color:white;background:transparent}
 .btn-gold{background:var(--gold);color:#071b35}
 .menu-button{display:none;background:none;border:0;font-size:27px;color:var(--navy)}
+
 .hero{position:relative;min-height:650px;background:linear-gradient(90deg,rgba(4,17,36,.96),rgba(4,20,42,.75),rgba(4,20,42,.18)),url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=90') center/cover;display:flex;align-items:center;color:white}
 .hero-content{max-width:760px;padding:100px 0}
 .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
@@ -57,18 +62,21 @@ header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px soli
 .hero p{font-size:16px;line-height:1.9;color:#d1dceb;max-width:600px;margin-bottom:32px}
 .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
 .hero-note{margin-top:45px;color:#d1dceb;font-size:12px;line-height:2}
+
 .tracking-card{position:relative;margin-top:-48px;z-index:3;background:white;box-shadow:0 18px 60px #0a24401c;border-radius:13px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
 .tracking-card h3{font-size:19px;margin-bottom:7px}
 .tracking-card p{font-size:12px;color:var(--muted)}
 .track-form{display:flex;gap:10px}
 .track-form input{width:290px;padding:15px;border:1px solid var(--border);border-radius:7px;outline:none}
 .track-form input:focus{border-color:var(--blue)}
+
 .section{padding:95px 0}
 .section-light{background:var(--light)}
 .section-heading{text-align:center;max-width:720px;margin:0 auto 45px}
 .kicker{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
 .section-heading h2{font-family:Manrope,sans-serif;font-size:clamp(29px,4vw,43px);letter-spacing:-1.5px;line-height:1.2;margin-bottom:15px}
 .section-heading p{color:var(--muted);font-size:14px;line-height:1.8}
+
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .service-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.3s}
 .service-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #0a244014}
@@ -78,6 +86,7 @@ header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px soli
 .service-body h3{font-size:17px;margin:15px 0 9px}
 .service-body p{font-size:13px;line-height:1.8;color:var(--muted);min-height:70px}
 .learn{display:inline-block;color:var(--blue);font-size:12px;font-weight:800;margin-top:18px}
+
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
 .about-image{position:relative}
 .about-image img{width:100%;height:450px;object-fit:cover;border-radius:13px}
@@ -87,31 +96,38 @@ header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px soli
 .values{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:25px}
 .value{display:flex;gap:11px;font-size:13px;font-weight:700;align-items:center}
 .value span{width:30px;height:30px;border-radius:50%;background:#eaf2ff;color:var(--blue);display:grid;place-items:center}
+
 .stats{background:var(--navy);color:white;padding:58px 0;border-top:3px solid var(--gold)}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
 .stat h3{font-family:Manrope,sans-serif;font-size:28px;margin-bottom:7px;color:var(--gold)}
 .stat p{color:#b8c8dc;font-size:12px}
+
 .destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .destination{height:240px;border-radius:10px;background-size:cover;background-position:center;position:relative;overflow:hidden}
 .destination:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#06162cdd)}
 .destination span{position:absolute;bottom:20px;left:20px;color:white;font-weight:800;z-index:1}
+
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{background:white;border:1px solid var(--border);border-radius:12px;padding:25px}
 .step-number{font-size:30px;font-weight:800;color:var(--gold)}
 .step h3{font-size:16px;margin:14px 0 9px}
 .step p{font-size:13px;color:var(--muted);line-height:1.8}
+
 .industries{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .industry{padding:25px 18px;border:1px solid var(--border);border-radius:10px;text-align:center;background:white}
 .industry b{display:block;font-size:14px;margin-top:13px}
 .industry span{font-size:28px}
+
 .quote-banner{background:linear-gradient(110deg,#071b35,#176bff);color:white;padding:70px 0;border-top:3px solid var(--gold)}
 .quote-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
 .quote-inner h2{font-family:Manrope,sans-serif;font-size:32px;margin-bottom:10px}
 .quote-inner p{font-size:13px;color:#dce9ff;line-height:1.7}
+
 .faq-list{max-width:850px;margin:auto}
 details{border-bottom:1px solid var(--border);padding:20px 0}
 summary{font-weight:700;font-size:14px;cursor:pointer}
 details p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px}
+
 .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:45px;align-items:start}
 .contact-copy h2{font-family:Manrope,sans-serif;font-size:37px;margin-bottom:15px}
 .contact-copy p{color:var(--muted);line-height:1.9;font-size:14px}
@@ -123,6 +139,290 @@ details p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px}
 .quote-form textarea{grid-column:1/-1;min-height:110px;resize:vertical}
 .quote-form button{grid-column:1/-1}
 .form-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* PREMIUM INTERNATIONAL LOCATIONS SECTION */
+
+.locations-section{
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(circle at 5% 10%,#176bff20,transparent 32%),
+radial-gradient(circle at 95% 90%,#d7ad6220,transparent 30%),
+#071b35;
+padding:105px 0;
+color:white;
+}
+
+.locations-section:before{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+border:1px solid #ffffff0c;
+border-radius:50%;
+top:-220px;
+right:-100px;
+}
+
+.locations-section:after{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border:1px solid #ffffff0c;
+border-radius:50%;
+bottom:-180px;
+left:-80px;
+}
+
+.locations-section .container{
+position:relative;
+z-index:2;
+}
+
+.locations-heading{
+max-width:750px;
+margin:0 auto 55px;
+text-align:center;
+}
+
+.locations-heading .kicker{
+color:var(--gold);
+}
+
+.locations-heading h2{
+font-family:Manrope,sans-serif;
+font-size:clamp(32px,5vw,48px);
+letter-spacing:-1.8px;
+line-height:1.15;
+margin-bottom:18px;
+}
+
+.locations-heading p{
+color:#b8c9df;
+font-size:14px;
+line-height:1.9;
+}
+
+.location-badge{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:#ffffff10;
+border:1px solid #ffffff20;
+border-radius:30px;
+padding:9px 16px;
+font-size:11px;
+font-weight:800;
+letter-spacing:1.2px;
+color:#e4edf9;
+margin-bottom:25px;
+}
+
+.location-badge span{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#39d98a;
+box-shadow:0 0 12px #39d98a;
+}
+
+.locations-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.location-card{
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,#173454,#0b213c);
+border:1px solid #ffffff20;
+border-radius:17px;
+padding:30px 26px;
+min-height:365px;
+transition:.35s;
+}
+
+.location-card:hover{
+transform:translateY(-9px);
+border-color:#d7ad6290;
+box-shadow:0 25px 60px #0005;
+}
+
+.location-card:before{
+content:"";
+position:absolute;
+width:190px;
+height:190px;
+border-radius:50%;
+border:1px solid #ffffff0b;
+top:-95px;
+right:-75px;
+}
+
+.location-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:25px;
+}
+
+.location-flag{
+width:66px;
+height:52px;
+display:grid;
+place-items:center;
+background:#ffffff12;
+border:1px solid #ffffff20;
+border-radius:11px;
+font-size:36px;
+}
+
+.location-region{
+font-size:10px;
+letter-spacing:1.5px;
+font-weight:800;
+color:var(--gold);
+text-transform:uppercase;
+}
+
+.location-card h3{
+font-family:Manrope,sans-serif;
+font-size:24px;
+margin-bottom:8px;
+}
+
+.location-card .location-subtitle{
+color:#a9bdd5;
+font-size:12px;
+margin-bottom:24px;
+}
+
+.location-divider{
+height:1px;
+background:#ffffff18;
+margin:20px 0;
+}
+
+.location-feature{
+display:flex;
+align-items:center;
+gap:12px;
+margin:16px 0;
+color:#dce8f6;
+font-size:12px;
+}
+
+.location-feature .feature-icon{
+width:33px;
+height:33px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:#ffffff12;
+color:var(--gold);
+font-size:15px;
+}
+
+.location-feature strong{
+display:block;
+color:white;
+font-size:12px;
+margin-bottom:3px;
+}
+
+.location-feature small{
+display:block;
+color:#a9bdd5;
+font-size:10px;
+}
+
+.location-email{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+width:100%;
+padding:14px 10px;
+border-radius:8px;
+background:var(--blue);
+color:white;
+font-size:12px;
+font-weight:800;
+margin-top:23px;
+transition:.25s;
+}
+
+.location-email:hover{
+background:#0754d9;
+transform:translateY(-2px);
+}
+
+.location-support{
+margin-top:38px;
+padding:26px;
+border:1px solid #ffffff20;
+border-radius:14px;
+background:#ffffff09;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.support-left{
+display:flex;
+align-items:center;
+gap:16px;
+}
+
+.support-icon{
+width:49px;
+height:49px;
+border-radius:12px;
+display:grid;
+place-items:center;
+background:#d7ad6220;
+color:var(--gold);
+font-size:23px;
+}
+
+.support-left h3{
+font-family:Manrope,sans-serif;
+font-size:17px;
+margin-bottom:5px;
+}
+
+.support-left p{
+font-size:11px;
+color:#b8c9df;
+line-height:1.7;
+}
+
+.support-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.support-actions .btn{
+min-width:145px;
+}
+
+.locations-disclaimer{
+text-align:center;
+font-size:10px;
+color:#91a8c3;
+line-height:1.8;
+margin-top:25px;
+}
+
+/* END INTERNATIONAL LOCATIONS */
+
 footer{background:#041327;color:white;padding:65px 0 25px;border-top:3px solid var(--gold)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
 footer .logo{color:white}
@@ -131,8 +431,10 @@ footer h4{font-size:13px;margin-bottom:19px;color:var(--gold)}
 footer a{display:block;font-size:12px;color:#aebed1;margin:12px 0}
 footer a:hover{color:white}
 .footer-bottom{border-top:1px solid #ffffff20;margin-top:45px;padding-top:22px;color:#93a7bf;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
 @media(max-width:950px){
 .nav-links{display:none;position:absolute;top:82px;left:0;right:0;background:white;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}
 .nav-links.open{display:flex}
@@ -143,7 +445,9 @@ footer a:hover{color:white}
 .steps{grid-template-columns:repeat(2,1fr)}
 .industries{grid-template-columns:repeat(2,1fr)}
 .footer-grid{grid-template-columns:1fr 1fr}
+.locations-grid{grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:600px){
 .top-inner{justify-content:center;text-align:center}
 .nav{height:70px}
@@ -172,6 +476,18 @@ footer a:hover{color:white}
 .footer-bottom{flex-direction:column}
 .quote-form{grid-template-columns:1fr}
 .quote-form textarea,.quote-form button{grid-column:1}
+.locations-section{padding:75px 0}
+.locations-grid{grid-template-columns:1fr}
+.location-card{min-height:auto;padding:25px}
+.location-support{padding:21px;align-items:flex-start}
+.support-actions{width:100%}
+.support-actions .btn{flex:1}
+.locations-heading{margin-bottom:35px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;transition:none!important}
+.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -181,7 +497,7 @@ footer a:hover{color:white}
 <div class="topbar">
 <div class="container top-inner">
 <span>🌍 International Logistics & Shipping Solutions</span>
-<span>✉ skyroutexlogistics@gmail.com</span>
+<span>✉ skyroutexlogistics@gmail.com &nbsp; | &nbsp; 🟢 Customer Support: 24/7</span>
 </div>
 </div>
 
@@ -194,6 +510,7 @@ footer a:hover{color:white}
 <a href="#about">About Us</a>
 <a href="#services">Services</a>
 <a href="#destinations">Our Network</a>
+<a href="#locations">Our Locations</a>
 <a href="#faq">FAQs</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -378,6 +695,170 @@ footer a:hover{color:white}
 </div>
 </section>
 
+<!-- PREMIUM INTERNATIONAL LOCATIONS -->
+
+<section class="locations-section" id="locations">
+<div class="container">
+
+<div class="locations-heading reveal">
+<div class="location-badge"><span></span> INTERNATIONAL CUSTOMER SUPPORT</div>
+<div class="kicker">OUR INTERNATIONAL PRESENCE</div>
+<h2>Closer to your world.<br>Connected beyond borders.</h2>
+<p>SkyRoute welcomes shipping enquiries from customers across different regions. Our international service areas help customers connect with our support team wherever they are.</p>
+</div>
+
+<div class="locations-grid">
+
+<!-- NETHERLANDS -->
+
+<article class="location-card reveal">
+<div class="location-top">
+<div class="location-flag">🇳🇱</div>
+<div class="location-region">EUROPE</div>
+</div>
+
+<h3>Netherlands</h3>
+<p class="location-subtitle">Serving enquiries across Europe.</p>
+
+<div class="location-divider"></div>
+
+<div class="location-feature">
+<div class="feature-icon">🌍</div>
+<div>
+<strong>European Service Area</strong>
+<small>International shipping enquiries</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">◷</div>
+<div>
+<strong>24/7 Online Support</strong>
+<small>Contact our customer support team</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">✉</div>
+<div>
+<strong>Email Assistance</strong>
+<small>skyroutexlogistics@gmail.com</small>
+</div>
+</div>
+
+<a class="location-email" href="mailto:skyroutexlogistics@gmail.com?subject=SkyRoute%20Logistics%20-%20Netherlands%20Enquiry">
+✉ CONTACT SUPPORT →
+</a>
+</article>
+
+<!-- UNITED STATES -->
+
+<article class="location-card reveal">
+<div class="location-top">
+<div class="location-flag">🇺🇸</div>
+<div class="location-region">NORTH AMERICA</div>
+</div>
+
+<h3>United States</h3>
+<p class="location-subtitle">Serving enquiries across North America.</p>
+
+<div class="location-divider"></div>
+
+<div class="location-feature">
+<div class="feature-icon">🌍</div>
+<div>
+<strong>North American Service Area</strong>
+<small>International shipping enquiries</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">◷</div>
+<div>
+<strong>24/7 Online Support</strong>
+<small>Contact our customer support team</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">✉</div>
+<div>
+<strong>Email Assistance</strong>
+<small>skyroutexlogistics@gmail.com</small>
+</div>
+</div>
+
+<a class="location-email" href="mailto:skyroutexlogistics@gmail.com?subject=SkyRoute%20Logistics%20-%20United%20States%20Enquiry">
+✉ CONTACT SUPPORT →
+</a>
+</article>
+
+<!-- INDONESIA -->
+
+<article class="location-card reveal">
+<div class="location-top">
+<div class="location-flag">🇮🇩</div>
+<div class="location-region">ASIA PACIFIC</div>
+</div>
+
+<h3>Indonesia</h3>
+<p class="location-subtitle">Serving enquiries across Asia Pacific.</p>
+
+<div class="location-divider"></div>
+
+<div class="location-feature">
+<div class="feature-icon">🌍</div>
+<div>
+<strong>Asia Pacific Service Area</strong>
+<small>International shipping enquiries</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">◷</div>
+<div>
+<strong>24/7 Online Support</strong>
+<small>Contact our customer support team</small>
+</div>
+</div>
+
+<div class="location-feature">
+<div class="feature-icon">✉</div>
+<div>
+<strong>Email Assistance</strong>
+<small>skyroutexlogistics@gmail.com</small>
+</div>
+</div>
+
+<a class="location-email" href="mailto:skyroutexlogistics@gmail.com?subject=SkyRoute%20Logistics%20-%20Indonesia%20Enquiry">
+✉ CONTACT SUPPORT →
+</a>
+</article>
+
+</div>
+
+<div class="location-support reveal">
+<div class="support-left">
+<div class="support-icon">💬</div>
+<div>
+<h3>We're here whenever you need us.</h3>
+<p>Have a question about your shipment? Contact our team through email or live chat.</p>
+</div>
+</div>
+
+<div class="support-actions">
+<a href="mailto:skyroutexlogistics@gmail.com" class="btn btn-gold">✉ Email Us</a>
+<button type="button" class="btn btn-outline" onclick="openChat()">💬 Live Chat</button>
+</div>
+</div>
+
+<p class="locations-disclaimer">
+These are international service areas, not representations of registered offices or physical branch addresses. Shipping availability is subject to route and service confirmation.
+</p>
+
+</div>
+</section>
+
 <section class="section section-light">
 <div class="container">
 <div class="section-heading reveal">
@@ -454,6 +935,7 @@ footer a:hover{color:white}
 <p><strong>✉ Email:</strong> skyroutexlogistics@gmail.com</p>
 <p><strong>📦 Tracking:</strong> Use your shipment reference online.</p>
 <p><strong>💬 Live support:</strong> Use the chat button on this website.</p>
+<p><strong>🕒 Support hours:</strong> Online 24 hours a day, 7 days a week.</p>
 <br>
 <a href="tracking.html" class="btn btn-blue">Track a Shipment →</a>
 </div>
@@ -499,12 +981,14 @@ footer a:hover{color:white}
 <a href="#home" class="logo">SKYROUTE<span>.</span><small>LOGISTICS</small></a>
 <p>Moving your world forward through shipping, transportation and logistics solutions. Your shipment matters to us.</p>
 <p>✉ skyroutexlogistics@gmail.com</p>
+<p>🕒 Customer Support: 24/7</p>
 </div>
 <div>
 <h4>Company</h4>
 <a href="#about">About Us</a>
 <a href="#services">Our Services</a>
 <a href="#destinations">Our Network</a>
+<a href="#locations">Our Locations</a>
 <a href="#contact">Contact Us</a>
 </div>
 <div>
@@ -531,7 +1015,7 @@ footer a:hover{color:white}
 </div>
 </footer>
 
-<!-- Google Translate: automatic full-page translation -->
+<!-- Google Translate -->
 <div id="google_translate_element" style="display:none"></div>
 
 <script>
@@ -557,7 +1041,7 @@ function openChat(){
 if(window.smartsupp && typeof window.smartsupp==='function'){
 window.smartsupp('chat:open');
 }else{
-alert('Please use the chat button in the bottom corner to contact support.');
+alert('Live chat is loading. Please try again shortly or email skyroutexlogistics@gmail.com.');
 }
 }
 
@@ -601,24 +1085,18 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 /* Remember language selection */
 const languageSelect=document.getElementById('language');
+
 languageSelect.addEventListener('change',function(){
 const lang=this.value;
 localStorage.setItem('skyrouteLanguage',lang);
 
-if(lang==='en'){
-const frame=document.querySelector('.goog-te-combo');
-if(frame){
-frame.value='en';
-frame.dispatchEvent(new Event('change'));
-}
-}else{
-const frame=document.querySelector('.goog-te-combo');
-if(frame){
-frame.value=lang;
-frame.dispatchEvent(new Event('change'));
+const combo=document.querySelector('.goog-te-combo');
+
+if(combo){
+combo.value=lang;
+combo.dispatchEvent(new Event('change'));
 }else{
 alert('Translation is loading. Please try again in a moment.');
-}
 }
 });
 
@@ -630,15 +1108,19 @@ autoDisplay:false
 },'google_translate_element');
 
 const saved=localStorage.getItem('skyrouteLanguage');
-if(saved && saved!=='en'){
+
+if(saved){
 languageSelect.value=saved;
+
+if(saved!=='en'){
 setTimeout(()=>{
 const combo=document.querySelector('.goog-te-combo');
 if(combo){
 combo.value=saved;
 combo.dispatchEvent(new Event('change'));
 }
-},1200);
+},1500);
+}
 }
 }
 </script>
@@ -649,10 +1131,14 @@ combo.dispatchEvent(new Event('change'));
 <script type="text/javascript">
 var _smartsupp = _smartsupp || {};
 _smartsupp.key = '7e12a5961cbc9b679291d2d4d7a3d47151fd5480';
+
 window.smartsupp||(function(d) {
 var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-c.type='text/javascript';c.charset='utf-8';c.async=true;
+s=d.getElementsByTagName('script')[0];
+c=d.createElement('script');
+c.type='text/javascript';
+c.charset='utf-8';
+c.async=true;
 c.src='https://www.smartsuppchat.com/loader.js?';
 s.parentNode.insertBefore(c,s);
 })(document);
