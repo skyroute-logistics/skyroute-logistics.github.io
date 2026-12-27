@@ -3,114 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Track Shipment | SkyRoute Logistics</title>
+<title>TrackShipMe | Shipment Tracking</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#f3f6fa;
-color:#172b45;
-}
-header{
-background:#071b35;
-color:white;
-padding:22px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-.logo span{color:#16c5b5}
-header small{color:#b7c7d9}
-.container{max-width:1100px;margin:35px auto;padding:0 18px}
-.intro{text-align:center;margin-bottom:28px}
-.intro h1{font-size:30px;margin-bottom:10px}
-.intro p{color:#718096}
-.search{
-background:white;padding:22px;border-radius:12px;
-box-shadow:0 5px 25px #142d4810;
-display:flex;gap:10px;margin-bottom:25px;
-}
-.search input{
-flex:1;padding:16px;border:1px solid #dce3ec;
-border-radius:7px;font-size:15px;min-width:0;
-}
-button{
-background:#087f83;color:white;border:0;
-padding:15px 25px;border-radius:7px;
-font-weight:bold;cursor:pointer;
-}
-button:hover{background:#05666a}
-.card{
-background:white;border-radius:12px;
-padding:25px;margin-bottom:22px;
-box-shadow:0 5px 25px #142d480c;
-}
-.topline{
-display:flex;justify-content:space-between;
-gap:15px;flex-wrap:wrap;align-items:center;
-}
-.label{font-size:12px;color:#8291a4;text-transform:uppercase;letter-spacing:1px}
-.code{font-size:20px;font-weight:bold;margin-top:7px}
-.status{
-background:#e1f7ee;color:#087c57;
-padding:9px 14px;border-radius:30px;
-font-size:13px;font-weight:bold;
-}
-.divider{height:1px;background:#edf0f4;margin:23px 0}
-.route{
-display:grid;grid-template-columns:1fr 1fr;
-gap:20px;
-}
-.location h2{font-size:21px;margin-top:8px}
-.location p{color:#718096;font-size:14px;margin-top:6px}
-.map{
-background:#e8f1f1;
-border-radius:12px;
-min-height:240px;
-position:relative;
-overflow:hidden;
-padding:20px;
-}
-.map-title{font-weight:bold;position:relative;z-index:2}
-.map svg{width:100%;height:185px;display:block}
-.mapnote{font-size:12px;color:#64748b;margin-top:5px}
-.section-title{font-size:19px;margin-bottom:20px}
-.timeline{position:relative;margin-left:8px}
-.timeline:before{
-content:"";position:absolute;left:8px;top:8px;bottom:10px;
-width:2px;background:#dce5ec;
-}
-.step{position:relative;padding:0 0 25px 34px}
-.dot{
-position:absolute;left:1px;top:2px;
-width:16px;height:16px;border-radius:50%;
-background:#d1dce5;border:3px solid white;
-box-shadow:0 0 0 1px #cbd5e1;
-}
-.step.done .dot{background:#0caa83}
-.step h3{font-size:15px;margin-bottom:5px}
-.step p{font-size:13px;color:#8291a4;line-height:1.5}
-.info-grid{
-display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
-}
-.info-box{background:#f5f8fb;padding:17px;border-radius:9px}
-.info-box p{font-size:12px;color:#8291a4;margin-bottom:8px}
-.info-box strong{font-size:15px}
-footer{
-text-align:center;padding:25px;color:#8291a4;font-size:12px;
-}
-.hidden{display:none}
-@media(max-width:600px){
-header{padding:18px}
-.logo{font-size:19px}
-.intro h1{font-size:25px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
+header{background:#0b1830;color:white;padding:22px}
+.wrap{max-width:980px;margin:auto}
+.brand{font-size:23px;font-weight:800}
+.brand span{color:#52b6ff}
+.hero{background:linear-gradient(135deg,#10284b,#1766a5);color:white;padding:55px 20px 70px;text-align:center}
+h1{font-size:clamp(30px,6vw,46px);margin:0 0 12px}
+.hero p{color:#d9e9f8}
+main{max-width:850px;margin:-34px auto 60px;padding:0 16px}
+.card{background:white;border-radius:18px;padding:24px;box-shadow:0 12px 35px #142b4a14}
+label{display:block;font-weight:bold;margin-bottom:10px}
+.search{display:flex;gap:10px}
+input{min-width:0;flex:1;padding:16px;border:1px solid #d5deea;border-radius:10px;font-size:16px}
+button{border:0;border-radius:10px;background:#0877c9;color:white;font-weight:bold;padding:16px 24px;font-size:16px}
+button:disabled{opacity:.6}
+.hint,.message{font-size:14px;color:#65748a;margin-top:12px}
+.result{margin-top:22px;display:none}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.badge{background:#e6f5ee;color:#167447;padding:8px 12px;border-radius:30px;font-weight:bold;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.detail{background:#f5f8fc;padding:16px;border-radius:12px}
+.detail small{display:block;color:#738198;margin-bottom:7px}
+.detail strong{overflow-wrap:anywhere}
+.bar{height:8px;background:#e6edf5;border-radius:20px;margin:22px 0 8px;overflow:hidden}
+.fill{height:100%;width:10%;background:#1594df;border-radius:20px}
+.steps{display:flex;justify-content:space-between;color:#748197;font-size:12px}
+footer{text-align:center;color:#7a8799;font-size:13px;padding:25px}
+@media(max-width:560px){
 .search{flex-direction:column}
-.search button{width:100%}
-.route{grid-template-columns:1fr}
-.info-grid{grid-template-columns:1fr 1fr}
-.card{padding:19px}
+.grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -118,184 +44,178 @@ header{padding:18px}
 <body>
 
 <header>
-<div class="logo">SKY<span>ROUTE</span></div>
-<small>GLOBAL LOGISTICS</small>
+<div class="wrap brand">Track<span>Ship</span>Me</div>
 </header>
 
-<div class="container">
-
-<div class="intro">
+<section class="hero">
 <h1>Track Your Shipment</h1>
-<p>Stay informed. Follow your shipment every step of the way.</p>
-</div>
+<p>Enter your tracking number to see the latest shipment update.</p>
+</section>
+
+<main>
+<section class="card">
+
+<label for="trackingNumber">Tracking Number</label>
 
 <div class="search">
-<input id="trackingInput" type="text" placeholder="Enter your tracking number">
-<button onclick="trackShipment()">TRACK SHIPMENT</button>
+<input id="trackingNumber" type="text" placeholder="Enter tracking number">
+<button id="trackButton">Track Shipment</button>
 </div>
 
-<div id="result" class="hidden">
+<div class="hint">Enter the tracking number provided by the sender.</div>
+<div id="message" class="message"></div>
 
-<div class="card">
+<div id="result" class="result">
+
 <div class="topline">
-<div>
-<div class="label">Tracking number</div>
-<div class="code" id="trackingCode"></div>
-</div>
-<div class="status" id="status"></div>
+<h2>Shipment Details</h2>
+<span id="statusBadge" class="badge"></span>
 </div>
 
-<div class="divider"></div>
-
-<div class="route">
-<div class="location">
-<div class="label">Origin</div>
-<h2 id="origin"></h2>
-<p id="originCountry"></p>
-</div>
-<div class="location">
-<div class="label">Destination</div>
-<h2 id="destination"></h2>
-<p id="destinationCountry"></p>
-</div>
-</div>
+<div class="bar">
+<div id="progressFill" class="fill"></div>
 </div>
 
-<div class="card">
-<h2 class="section-title">Shipment Route</h2>
-<div class="map">
-<div class="map-title">Shipment journey</div>
-<svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
-<path d="M25 120 Q100 25 180 95 T340 85 T570 65"
-stroke="#c0d7d5" stroke-width="35" fill="none" opacity=".5"/>
-<path d="M45 125 Q160 15 300 100 T550 65"
-stroke="#0b9991" stroke-width="3" fill="none"
-stroke-dasharray="8 7"/>
-<circle cx="45" cy="125" r="9" fill="#087f83"/>
-<circle cx="550" cy="65" r="9" fill="#087f83"/>
-<circle cx="300" cy="100" r="10" fill="#f59e0b"/>
-<text x="45" y="155" font-size="13" fill="#172b45">Origin</text>
-<text x="550" y="40" text-anchor="end" font-size="13" fill="#172b45">Destination</text>
-<text x="300" y="125" text-anchor="middle" font-size="12" fill="#172b45">In transit</text>
-</svg>
-<div class="mapnote">Illustrative route diagram — not a live GPS map.</div>
-</div>
+<div class="steps">
+<span>Registered</span>
+<span>In Transit</span>
+<span>Delivered</span>
 </div>
 
-<div class="card">
-<h2 class="section-title">Shipment Information</h2>
-<div class="info-grid">
-<div class="info-box">
-<p>Estimated delivery</p>
-<strong id="delivery"></strong>
-</div>
-<div class="info-box">
-<p>Shipment service</p>
-<strong>International Express</strong>
-</div>
-<div class="info-box">
-<p>Shipment type</p>
-<strong>International Cargo</strong>
-</div>
-</div>
+<div class="grid">
+
+<div class="detail">
+<small>Tracking Number</small>
+<strong id="outTracking"></strong>
 </div>
 
-<div class="card">
-<h2 class="section-title">Shipment Progress</h2>
-<div class="timeline" id="timeline"></div>
+<div class="detail">
+<small>Status</small>
+<strong id="outStatus"></strong>
+</div>
+
+<div class="detail">
+<small>Origin</small>
+<strong id="outOrigin"></strong>
+</div>
+
+<div class="detail">
+<small>Destination</small>
+<strong id="outDestination"></strong>
+</div>
+
+<div class="detail" style="grid-column:1/-1">
+<small>Current Location</small>
+<strong id="outLocation"></strong>
 </div>
 
 </div>
-
-<div id="message" style="text-align:center;color:#718096;margin:20px"></div>
-
 </div>
+</section>
+</main>
 
 <footer>
-© 2026 SkyRoute Logistics. All rights reserved.
+© <span id="year"></span> TrackShipMe. All rights reserved.
 </footer>
 
 <script>
-const shipments={
-"SKY-2026-001":{
-status:"In Transit",
-origin:"Lagos",
-originCountry:"Nigeria",
-destination:"London",
-destinationCountry:"United Kingdom",
-delivery:"Sample date — to be confirmed",
-events:[
-["Shipment Received","Shipment information registered.","Completed"],
-["Picked Up","Shipment collected from origin.","Completed"],
-["Departed Origin","Shipment departed Lagos, Nigeria.","Completed"],
-["In Transit","Shipment is travelling toward its destination.","Current"],
-["Customs Clearance","Awaiting arrival and customs processing.","Pending"],
-["Out for Delivery","Shipment prepared for final delivery.","Pending"],
-["Delivered","Shipment delivered to recipient.","Pending"]
-]},
-"SKY-2026-002":{
-status:"Processing",
-origin:"Abuja",
-originCountry:"Nigeria",
-destination:"Berlin",
-destinationCountry:"Germany",
-delivery:"Sample date — to be confirmed",
-events:[
-["Shipment Received","Shipment information registered.","Completed"],
-["Processing","Shipment is being prepared.","Current"],
-["Departed Origin","Awaiting departure.","Pending"],
-["In Transit","Awaiting transport.","Pending"],
-["Customs Clearance","Pending arrival.","Pending"],
-["Out for Delivery","Pending.","Pending"],
-["Delivered","Pending.","Pending"]
-]}
-};
 
-function trackShipment(){
-const code=document.getElementById("trackingInput").value.trim().toUpperCase();
-const data=shipments[code];
-const result=document.getElementById("result");
-const message=document.getElementById("message");
+// ADD YOUR SUPABASE DETAILS HERE
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-if(!data){
-result.classList.add("hidden");
-message.textContent="Tracking number not found. Please check and try again.";
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+function progressFor(status){
+const s = String(status || "").toLowerCase();
+if(s.includes("deliver")) return 100;
+if(s.includes("transit") || s.includes("shipped") || s.includes("dispatch")) return 65;
+if(s.includes("custom")) return 82;
+if(s.includes("pending") || s.includes("process")) return 25;
+return 15;
+}
+
+async function trackShipment(){
+
+const number = $("trackingNumber").value.trim();
+
+$("result").style.display = "none";
+
+if(!number){
+$("message").textContent = "Please enter a tracking number.";
 return;
 }
 
-message.textContent="";
-result.classList.remove("hidden");
+if(SUPABASE_URL.includes("YOUR_") || SUPABASE_ANON_KEY.includes("YOUR_")){
+$("message").textContent = "Tracking service is not connected yet.";
+return;
+}
 
-document.getElementById("trackingCode").textContent=code;
-document.getElementById("status").textContent=data.status+" • DEMO";
-document.getElementById("origin").textContent=data.origin;
-document.getElementById("originCountry").textContent=data.originCountry;
-document.getElementById("destination").textContent=data.destination;
-document.getElementById("destinationCountry").textContent=data.destinationCountry;
-document.getElementById("delivery").textContent=data.delivery;
+$("trackButton").disabled = true;
+$("message").textContent = "Searching for your shipment...";
 
-const timeline=document.getElementById("timeline");
-timeline.innerHTML="";
+try{
 
-data.events.forEach(event=>{
-const div=document.createElement("div");
-div.className="step "+(event[2]==="Completed"||event[2]==="Current"?"done":"");
-div.innerHTML=`
-<span class="dot"></span>
-<h3>${event[0]} ${event[2]==="Current"?"— Current":""}</h3>
-<p>${event[1]}</p>`;
-timeline.appendChild(div);
+const response = await fetch(
+`${SUPABASE_URL.replace(/\/$/,"")}/rest/v1/rpc/track_shipment`,
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_ANON_KEY,
+"Authorization":`Bearer ${SUPABASE_ANON_KEY}`
+},
+body:JSON.stringify({
+p_tracking_number:number
+})
+}
+);
+
+if(!response.ok){
+throw new Error("Unable to retrieve shipment. Please try again.");
+}
+
+const data = await response.json();
+const shipment = Array.isArray(data) ? data[0] : data;
+
+if(!shipment){
+$("message").textContent = "No shipment found. Please check your tracking number.";
+return;
+}
+
+const status = shipment.status || "Status unavailable";
+
+$("outTracking").textContent = shipment.tracking_number || number;
+$("outStatus").textContent = status;
+$("outOrigin").textContent = shipment.origin || "Not available";
+$("outDestination").textContent = shipment.destination || "Not available";
+$("outLocation").textContent = shipment.current_location || "Not available";
+
+$("statusBadge").textContent = status;
+$("progressFill").style.width = progressFor(status) + "%";
+
+$("result").style.display = "block";
+$("message").textContent = "";
+
+}catch(error){
+
+$("message").textContent = error.message;
+
+}finally{
+
+$("trackButton").disabled = false;
+
+}
+}
+
+$("trackButton").addEventListener("click",trackShipment);
+
+$("trackingNumber").addEventListener("keydown",e=>{
+if(e.key==="Enter") trackShipment();
 });
 
-result.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-const params=new URLSearchParams(window.location.search);
-if(params.get("code")){
-document.getElementById("trackingInput").value=params.get("code");
-trackShipment();
-}
 </script>
-
 </body>
 </html>
